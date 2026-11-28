@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>InProceeding references</title>
-</head>
-<body>
+{% extends "layout.html" %}
 
+{% block title %}InProceeding references{% endblock %}
+{% block heading %}InProceeding references{% endblock %}
+{% block body %}
   {% if inproceedings %}
     <table border="1">
       <tr>
@@ -30,5 +27,4 @@
     <p>No inproceedings added yet.</p>
   {% endif %}
   <a href="/new_inproceeding">Add new inproceeding</a>
-</body>
-</html>
+{% endblock %}

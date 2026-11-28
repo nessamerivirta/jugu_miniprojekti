@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+    font-family: "Noto Serif", sans-serif;
+    background-color: rgb(175, 154, 200);
+}
+
+.page {
+    box-sizing: border-box;
+    max-width: 1100px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: rgb(230, 225, 214);
+    padding: 30px;
+}
+
+.header {
+    color: rgb(32, 28, 28);
+}

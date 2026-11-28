@@ -6,15 +6,7 @@ References
 
 {% block body %}
 
-<h2>References</h2>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>General references</title>
-</head>
-<body>
-
+<p>(Insert search bar here)</p>
   {% if references %}
     <p>Number of references: {{ references|length }}</p>
 
@@ -54,7 +46,5 @@ References
   <a href="/new_reference">Add new reference</a>
   <p></p>
   <a href="/export_bibtex">Export BibTeX</a>
-</body>
-</html>
 
 {% endblock %}
