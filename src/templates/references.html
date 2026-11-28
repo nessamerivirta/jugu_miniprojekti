@@ -10,36 +10,23 @@ References
   {% if references %}
     <p>Number of references: {{ references|length }}</p>
 
-    <table border="1">
-      <tr>
-        <th>Type</th>
-        <th>Citation key</th>
-        <th>Author</th>
-        <th>Title</th>
-        <th>Publishing year</th>
-        <th>Edit</th>
-        <th>Delete</th>
-      </tr>
-      {% for reference in references %}
-        <tr>
-          <td>{{ reference.type }}</td>
-          <td>{{ reference.citation_key }}</td>
-          <td>{{ reference.author }}</td>
-          <td>{{ reference.title }}</td>
-          <td>{{ reference.publishing_year }}</td>
-          <td>
+      <div class="reference-list">
+        {% for reference in references %}
+        <article class="reference-card">
+          <h2>{{ reference.title }}</h2>
+          <p>Author: {{ reference.author }}</p>
+          <p>Citation key: {{ reference.citation_key }}</p>
+          <div class="reference-actions">
             <form action="/edit_reference/{{ reference.id }}" method="GET">
               <button type="submit">Edit</button>
             </form>
-          </td>
-          <td>
             <form action="/delete_reference/{{ reference.id }}" method="POST">
               <button type="submit">Delete</button>
             </form>
-          </td>
-        </tr>
-      {% endfor %}
-    </table>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
   {% else %}
     <p>No references added yet.</p>
   {% endif %}
