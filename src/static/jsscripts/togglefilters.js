@@ -53,6 +53,7 @@ updateBtn.addEventListener('click', async (event) => {
         });
 
         const html = await response.text();
+
         if (!response.ok)
         {
             throw new Error(html || `Request failed: ${response.status}`);
@@ -62,7 +63,8 @@ updateBtn.addEventListener('click', async (event) => {
         const updatedResults = updatedPage.querySelector("#reference-results");
         const currentResults = document.querySelector("#reference-results");
 
-        if (!updatedResults || !currentResults) {
+        if (!updatedResults || !currentResults)
+        {
             throw new Error("The response did not contain reference results.");
         }
 
