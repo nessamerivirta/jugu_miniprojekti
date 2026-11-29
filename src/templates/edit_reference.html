@@ -4,9 +4,13 @@
 Edit reference
 {% endblock %}
 
+{% block heading %}
+Edit Reference
+{% endblock %}
+
 {% block body %}
 
-<h2>Edit {{ reference.title }}</h2>
+<h2>{{ reference.title }}</h2>
 
 {% with messages = get_flashed_messages() %}
   {% if messages %}
