@@ -4,18 +4,61 @@
 References
 {% endblock %}
 
+{% block navigation %}
+  <input
+    class="reference-search"
+    id="reference-search"
+    type="search"
+    placeholder="Search references..."
+    aria-label="Search references"
+  >
+{% endblock  %}
+
 {% block body %}
-
-<p>(Insert search bar here)</p>
+  <div class="references-header">
+    <span>{{ references|length }} items</span>
+    <div class="reference-header-actions">
+      <a class="reference-header-button" href="{{ url_for('export_bibtex') }}">
+        Export BibTeX
+      </a>
+      <a class="reference-header-button" href="{{ url_for('new_reference') }}">
+        + Add New Reference
+      </a>
+    </div>
+  </div>
   {% if references %}
-    <p>Number of references: {{ references|length }}</p>
-
       <div class="reference-list">
         {% for reference in references %}
-        <article class="reference-card">
+        <article
+          class="reference-card"
+          data-reference-card
+          data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
+        >
+          <div class="ref-type">
+            {{ reference.type}}
+          </div>
           <h2>{{ reference.title }}</h2>
-          <p>Author: {{ reference.author }}</p>
-          <p>Citation key: {{ reference.citation_key }}</p>
+          <p>AUTHOR: {{ reference.author }}</p>
+          <div class="cit-key">
+          {{ reference.citation_key }}
+          </div>
+
+          <details class="reference-details">
+            <summary>View details</summary>
+            <div class="reference-details-content">
+              <p>Year: {{ reference.publishing_year }}</p>
+              {% if reference.type == "book" %}
+                <p>Publisher: {{ reference.publisher }}</p>
+              {% elif reference.type == "article" %}
+                <p>Journal: {{ reference.journal }}</p>
+                <p>Volume: {{ reference.volume }}</p>
+                <p>Pages: {{ reference.pages }}</p>
+              {% elif reference.type == "inproceeding" %}
+                <p>Book title: {{ reference.booktitle }}</p>
+              {% endif %}
+            </div>
+          </details>
+
           <div class="reference-actions">
             <form action="/edit_reference/{{ reference.id }}" method="GET">
               <button type="submit">Edit</button>
@@ -26,12 +69,29 @@ References
           </div>
         </article>
         {% endfor %}
+        <p data-no-search-results hidden>No references found.</p>
       </div>
   {% else %}
     <p>No references added yet.</p>
   {% endif %}
-  <a href="/new_reference">Add new reference</a>
-  <p></p>
-  <a href="/export_bibtex">Export BibTeX</a>
+
+  <script>
+    const searchInput = document.getElementById("reference-search");
+    const referenceCards = document.querySelectorAll("[data-reference-card]");
+    const noSearchResults = document.querySelector("[data-no-search-results]");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      let visibleCards = 0;
+
+      referenceCards.forEach((card) => {
+        const matches = card.dataset.search.toLocaleLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCards += 1;
+      });
+
+      if (noSearchResults) noSearchResults.hidden = visibleCards > 0;
+    });
+  </script>
 
 {% endblock %}
