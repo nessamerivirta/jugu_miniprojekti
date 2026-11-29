@@ -88,6 +88,7 @@ def delete_reference(reference_id):
     db.session.commit()
 
 def get_update_mainview(json_data):
+    type_filter = json_data.get("type", {})
     author_filter = json_data.get("author", {})
     title_filter = json_data.get("title", {})
     year_filter = json_data.get("publishing_year", {})
@@ -95,9 +96,12 @@ def get_update_mainview(json_data):
     sql = text("""
         SELECT r.id, r.type,
                r.citation_key, r.title,
-               r.author, r.publishing_year
+               r.author, r.publishing_year,
+               b.publisher
         FROM references_table as r
+        LEFT JOIN books as b ON b.reference_id = r.id
         WHERE
+            (:filter_type = 0 OR r.type LIKE :type) AND
             (:filter_author = 0 OR r.author LIKE :author) AND
             (:filter_title = 0 OR r.title LIKE :title) AND
             (:filter_year = 0 OR r.publishing_year = :publishing_year)
@@ -105,9 +109,11 @@ def get_update_mainview(json_data):
         """)
 
     return db.session.execute(sql, {
+        "filter_type": type_filter.get("enabled", False),
         "filter_author": author_filter.get("enabled", False),
         "filter_title": title_filter.get("enabled", False),
         "filter_year": year_filter.get("enabled", False),
+        "type": f"%{type_filter.get('value', '')}%",
         "author": f"%{author_filter.get('value', '')}%",
         "title": f"%{title_filter.get('value', '')}%",
         "publishing_year": year_filter.get("value", "")

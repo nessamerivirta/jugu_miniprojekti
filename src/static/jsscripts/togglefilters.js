@@ -30,6 +30,10 @@ updateBtn.addEventListener('click', async (event) => {
     }
 
     const filters = {
+        type: {
+            enabled: divFilter.querySelector("#cbtype").checked,
+            value: divFilter.querySelector("#seltype").value.trim()
+        },
         author: {
             enabled: divFilter.querySelector("#cbauthor").checked,
             value: divFilter.querySelector("#txtauthor").value.trim()

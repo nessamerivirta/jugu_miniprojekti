@@ -1,8 +1,10 @@
-<div id="filterdiv"
-    <h2>Filters</h2>
-
+<div id="filterdiv">
     <table>
         <tr>
+            <td>
+                <laber for="cbtype">Type</label>
+                <input type="checkbox" id="cbtype" name="cbtype"/>
+            </td>
             <td>
                 <label for="cbauthor">Author</label>
                 <input type="checkbox" id="cbauthor" name="cbauthor"/>
@@ -18,13 +20,21 @@
         </tr>
         <tr>
             <td>
-                <input type="text" id="txtauthor" name="txtauthor"
+                <select id="seltype" name="seltype">
+                    <option value="">All</option>
+                    <option value="book">Books</option>
+                    <option value="article">Articles</option>
+                    <option value="inproceeding">Inproceedings</option>
+                </select>
             </td>
             <td>
-                <input type="text" id="txtpub_year" name="txtpub_year"
+                <input type="text" id="txtauthor" name="txtauthor"/>
+            </td>
+            <td>
+                <input type="text" id="txtpub_year" name="txtpub_year"/>
             </td>
            <td>
-                <input type="text" id="txttitle" name="txttitle"
+                <input type="text" id="txttitle" name="txttitle"/>
             </td>
         </tr>
 
