@@ -20,7 +20,11 @@ References
 
 {% block body %}
   <div class="references-header">
-    <span>{{ references|length }} items</span>
+    {% if references|length == 1 %}
+      <span>{{ references|length }} item</span>
+    {% else %}
+      <span>{{ references|length }} items</span>
+    {% endif %}
     <div class="reference-header-actions">
       <a class="reference-header-button" href="{{ url_for('export_bibtex') }}">
         Export BibTeX

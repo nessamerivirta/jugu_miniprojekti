@@ -14,4 +14,4 @@ User can delete an inproceeding
 
 After adding an inproceeding there is one inproceeding on the list
     Create Inproceeding  Test1  Tester  Add inproceeding  2026  Jess in paradise
-    Get Text  body  *=  Number of references: 1
+    Get Text  body  *=  1 item
