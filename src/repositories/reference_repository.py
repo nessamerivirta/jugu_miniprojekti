@@ -129,9 +129,13 @@ def get_update_mainview(json_data):
         SELECT r.id, r.type,
                r.citation_key, r.title,
                r.author, r.publishing_year,
-               b.publisher
+               b.publisher,
+               a.journal, a.volume, a.pages,
+               i.booktitle
         FROM references_table as r
         LEFT JOIN books as b ON b.reference_id = r.id
+        LEFT JOIN articles as a ON a.reference_id = r.id
+        LEFT JOIN inproceedings as i ON i.reference_id = r.id
         WHERE
             (:filter_type = 0 OR r.type LIKE :type) AND
             (:filter_author = 0 OR r.author LIKE :author) AND
