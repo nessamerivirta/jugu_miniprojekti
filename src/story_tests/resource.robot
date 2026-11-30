@@ -55,3 +55,7 @@ Create Inproceeding
 Delete Reference
     [Arguments]  ${citation_key}
     Click  //tr[td[contains(text(), '${citation_key}')]]//button[normalize-space()='Delete']
+
+(Un)Check Checkbox
+    [Arguments]  ${identifier}
+    Click  ${identifier}
