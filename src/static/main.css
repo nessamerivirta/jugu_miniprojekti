@@ -1,16 +1,21 @@
 :root {
-    --teal: #20D6C7;
-    --cream: #2A1740;
-    --red: #FF8A3D;
-    --yellow: #FFB347;
-    --black: #160D24;
+    --teal: #74B7A7;
+    --mint: #74B7A7;
+    --cream: #E3D6B4;
+    --caramel: #D5B089;
+    --terracotta: #BB7B73;
+    --red: #BB7B73;
+    --yellow: #D5B089;
+    --black: #715C91;
+    --white: #e7e1d5;
+
 }
 
 body {
     margin: 0;
     font-family: "Noto Serif", sans-serif;
-    color: #F5ECFF;
-    background-color: #160D24;
+    color: var(--cream);
+    background-color: var(--teal);
     background-image:
         repeating-linear-gradient(
             45deg,
@@ -20,7 +25,7 @@ body {
         repeating-linear-gradient(
             -45deg,
             transparent 0 4px,
-            rgba(0, 0, 0, 0.025) 4px 5px
+            rgba(0, 0, 0, 0.08) 4px 5px
         );
 }
 
@@ -32,10 +37,10 @@ body {
     font-size: 2.5rem;
     font-weight: bold;
     text-shadow:
-        -1px -1px 0 #8b3a5b,
-         1px -1px 0 #8b3a5b,
-        -1px  1px 0 #8b3a5b,
-         1px  1px 0 #8b3a5b,
+        -1px -1px 0 var(--black),
+         1px -1px 0 var(--black),
+        -1px  1px 0 var(--black),
+         1px  1px 0 var(--black),
          2px  3px 4px rgba(0, 0, 0, 0.5);
 }
 
@@ -44,18 +49,20 @@ body {
     display: flex;
     flex-direction: column;
     border-radius: 20px;
-    border: 2px solid var(--red);
-    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--terracotta);
+    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.3);
     width: min(90vw, 700px);
     aspect-ratio: 1;
     margin: 5vh auto;
     background-color: var(--cream);
+    color: var(--black);
     padding: 30px;
 }
 
 .header {
     flex: 0 0 auto;
     color: var(--red);
+    text-shadow: 1.2px 1.2px 0.2px rgba(3, 2, 2, 0.4);
 }
 
 .navigation {
@@ -66,10 +73,10 @@ body {
     box-sizing: border-box;
     width: 100%;
     padding: 8px 10px;
-    border: 1px solid var(--teal);
+    border: 1px solid var(--terracotta);
     border-radius: 6px;
-    background-color: #38234F;
-    color: #F5ECFF;
+    background-color: var(--white);
+    color: var(--black);
     font: inherit;
 }
 
@@ -108,8 +115,8 @@ body {
 .reference-header-button {
     display: inline-block;
     text-decoration: none;
-    background-color: var(--teal);
-    color: var(--black);
+    background-color: var(--terracotta);
+    color: var(--cream);
     border: 1px solid var(--black);
     padding: 6px 10px;
     border-radius: 6px;
@@ -120,14 +127,15 @@ body {
 }
 
 .reference-header-button:hover {
-    background-color: #17AFA3;
+    background-color: var(--black);
 }
 
 .reference-card {
     padding: 16px;
-    border: 1px solid var(--teal);
+    border: 1px solid var(--terracotta);
     border-radius: 12px;
-    background-color: #38234F;
+    background-color: var(--white);
+    color: var(--black);
 }
 
 
@@ -142,9 +150,10 @@ body {
 .reference-details summary {
     display: inline-block;
     padding: 6px 10px;
-    border: 1px solid var(--teal);
+    border: 1px solid var(--terracotta);
     border-radius: 6px;
-    color: var(--teal);
+    background-color: var(--terracotta);
+    color: var(--cream);
     cursor: pointer;
     list-style: none;
 }
@@ -164,8 +173,8 @@ body {
 .reference-details-content {
     margin-top: 10px;
     padding: 10px 12px;
-    border-left: 2px solid var(--teal);
-    background-color: rgba(22, 13, 36, 0.35);
+    border-left: 2px solid var(--terracotta);
+    background-color: rgba(187, 123, 115, 0.12);
 }
 
 .reference-details-content p:first-child {
@@ -187,9 +196,10 @@ body {
     align-items: center;
     justify-content: center;
     padding: 4px 12px;
-    border: 1px solid var(--teal);
+    border: 1px solid var(--terracotta);
     border-radius: 999px;
-    color: var(--teal);
+    background-color: var(--terracotta);
+    color: var(--cream);
     font-size: 0.7rem;
     text-transform: uppercase;
 }
