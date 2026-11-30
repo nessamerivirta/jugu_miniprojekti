@@ -46,7 +46,8 @@ body {
     flex-direction: column;
     border-radius: 20px;
     border: 2.5px solid var(--dark_teal);
-    box-shadow: 4px 8px 12px rgba(0, 0, 0, 0.3);
+    box-shadow: 4px 8px 0px var(--red),
+                8px 14px 0px var(--dark_teal);
     width: min(90vw, 700px);
     aspect-ratio: 1;
     margin: 5vh auto;
