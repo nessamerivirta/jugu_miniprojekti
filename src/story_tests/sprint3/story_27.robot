@@ -1,5 +1,5 @@
 *** Settings ***
-Resource  resource.robot
+Resource  ../resource.robot
 Library   OperatingSystem
 
 Suite Setup      Open And Configure Browser
