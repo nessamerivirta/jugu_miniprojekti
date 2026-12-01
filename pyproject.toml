@@ -23,7 +23,8 @@ dev = [
     "robotframework (>=7.3.2,<8.0.0)",
     "robotframework-browser (>=20.5.0)",
     "robotframework-browser-batteries (>=20.5.0)",
-    "pytest (>=8.4.2,<10.0.0)"
+    "pytest (>=8.4.2,<10.0.0)",
+    "coverage>=7.18.0",
 ]
 
 [tool.uv]
@@ -37,4 +38,18 @@ disable = [
     "missing-module-docstring",
     "missing-function-docstring",
     "missing-class-docstring",
+]
+
+[tool.coverage.run]
+source = ["src"]
+
+[tool.coverage.report]
+include = [
+    "src/repositories/*",
+    "src/entities/*",
+    "src/bibtex_export.py"
+]
+omit = [
+    "*/todo_repository.py",
+    "*/todo.py"
 ]
