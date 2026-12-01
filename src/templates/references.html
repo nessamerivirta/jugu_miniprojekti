@@ -9,40 +9,42 @@ References
 {% endblock %}
 
 {% block navigation %}
-  <input
-    class="reference-search"
-    id="reference-search"
-    type="search"
-    placeholder="Search references..."
-    aria-label="Search references"
-  >
+  <div class="reference-toolbar">
+    <input
+      class="reference-search"
+      id="reference-search"
+      type="search"
+      placeholder="Search references..."
+      aria-label="Search references"
+    >
 
-  <script type="text/javascript" src="{{ url_for('static', filename='jsscripts/togglefilters.js') }}" defer></script>
-  
-  <div id="divtoggle">
-    <input type="button" id="btntoggle" name="btntoggle" value="Filters" />
-    <input type="button" id="btnupdate" name="btnupdate" value="Update" />
-  </div>
-  <div id="divfilename" hidden="true">
-    <textarea id="txtfilename" name="txtfilename">filters.html</textarea>
-  </div>
-  <div id="diverror" hidden="true">
-    <textarea id="txterror" name="txterror">
-    </textarea>
-  </div>
-  
-  <div id="divfilter">
+    <script type="text/javascript" src="{{ url_for('static', filename='jsscripts/togglefilters.js') }}" defer></script>
+
+    <div id="divtoggle">
+      <button id="btntoggle" name="btntoggle" class="reference-header-button"
+              aria-controls="filter-box" aria-expanded="false">
+        Filters
+      </button>
+    </div>
+
+    <div id="filter-box" class="filter-box hide">
+      <div id="divfilename" hidden="true">
+        <textarea id="txtfilename" name="txtfilename">filters.html</textarea>
+      </div>
+      <div id="diverror" hidden="true">
+        <textarea id="txterror" name="txterror"></textarea>
+      </div>
+
+      <div id="divfilter"></div>
+      <input type="button" id="btnupdate" name="btnupdate" value="Update">
+    </div>
   </div>
 
 {% endblock  %}
 
 {% block body %}
   <div class="references-header">
-    {% if references|length == 1 %}
-      <span>{{ references|length }} item</span>
-    {% else %}
-      <span>{{ references|length }} items</span>
-    {% endif %}
+    <span id="reference-count">{{ references|length }} {{ "item" if references|length == 1 else "items" }}</span>
     <div class="reference-header-actions">
       <a class="reference-header-button" href="{{ url_for('export_bibtex') }}">
         Export BibTeX
@@ -107,21 +109,26 @@ References
 
   <script>
     const searchInput = document.getElementById("reference-search");
-    const referenceCards = document.querySelectorAll("[data-reference-card]");
-    const noSearchResults = document.querySelector("[data-no-search-results]");
+    const referenceCount = document.getElementById("reference-count");
 
-    searchInput.addEventListener("input", () => {
+    const updateReferenceCount = () => {
       const query = searchInput.value.trim().toLocaleLowerCase();
-      let visibleCards = 0;
+      const referenceCards = document.querySelectorAll("[data-reference-card]");
 
       referenceCards.forEach((card) => {
-        const matches = card.dataset.search.toLocaleLowerCase().includes(query);
-        card.hidden = !matches;
-        if (matches) visibleCards += 1;
+        card.hidden = !card.dataset.search.toLocaleLowerCase().includes(query);
       });
 
-      if (noSearchResults) noSearchResults.hidden = visibleCards > 0;
-    });
+      const visibleCards = [...referenceCards].filter((card) => !card.hidden);
+      const noSearchResults = document.querySelector("[data-no-search-results]");
+
+      referenceCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "item" : "items"}`;
+      if (noSearchResults) noSearchResults.hidden = visibleCards.length > 0;
+    };
+
+    searchInput.addEventListener("input", updateReferenceCount);
+    document.addEventListener("referencesupdated", updateReferenceCount);
+    updateReferenceCount();
   </script>
 
 {% endblock %}

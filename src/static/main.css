@@ -3,7 +3,9 @@
     --dark_teal: #084c74;
     --red: #dd6a28;
     --black: #273250;
-    --white: #e7e1d5;
+    --cream: #e7e1d5;
+    --white: #f8f5ef;
+
 
 }
 
@@ -33,7 +35,7 @@ body {
     position: absolute;
     top: 40px;
     left: 80px;
-    color: var(--white);
+    color: var(--cream);
     font-size: 2.5rem;
     font-weight: bold;
     text-shadow:
@@ -45,6 +47,7 @@ body {
 }
 
 .page {
+    --page-padding: 30px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -55,9 +58,9 @@ body {
     width: min(90vw, 700px);
     aspect-ratio: 1;
     margin: 5vh auto;
-    background-color: var(--white);
+    background-color: var(--cream);
     color: var(--black);
-    padding: 30px;
+    padding: var(--page-padding);
 }
 
 .header {
@@ -70,9 +73,51 @@ body {
     flex: 0 0 auto;
 }
 
+.reference-toolbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-box {
+    position: absolute;
+    top: 0;
+    left: calc(100% + var(--page-padding) + 15px);
+    z-index: 1;
+    box-sizing: border-box;
+    width: 220px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: 1px solid var(--dark_teal);
+    border-radius: 8px;
+    background-color: var(--cream);
+    box-shadow: 4px 4px 0 var(--dark_teal);
+}
+
+.filter-box.hide {
+    display: none;
+}
+
+#filterdiv {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filter-option {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .reference-search {
     box-sizing: border-box;
-    width: 80%;
+    flex: 1;
+    width: auto;
+    min-width: 0;
     padding: 8px 10px;
     border: 1px solid var(--dark_teal);
     border-radius: 6px;
@@ -135,7 +180,7 @@ body {
     padding: 16px;
     border: 1px solid var(--dark_teal);
     border-radius: 12px;
-    background-color: var(--white);
+    background-color: var(--cream);
     color: var(--black);
 }
 
