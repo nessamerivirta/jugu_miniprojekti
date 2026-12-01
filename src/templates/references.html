@@ -36,7 +36,9 @@ References
       </div>
 
       <div id="divfilter"></div>
-      <input type="button" id="btnupdate" name="btnupdate" value="Update">
+      <button id="btnupdate" name="btnupdate" class="reference-orange-button">
+        Update
+      </button>
     </div>
   </div>
 
@@ -92,10 +94,10 @@ References
 
           <div class="reference-actions">
             <form action="/edit_reference/{{ reference.id }}" method="GET">
-              <button type="submit">Edit</button>
+              <button type="submit" class="reference-white-button-small">Edit</button>
             </form>
             <form action="/delete_reference/{{ reference.id }}" method="POST">
-              <button type="submit">Delete</button>
+              <button type="submit" class="reference-white-button-small">Delete</button>
             </form>
           </div>
         </article>

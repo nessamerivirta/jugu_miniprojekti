@@ -1,7 +1,8 @@
 :root {
     --teal: #5bd4c4;
     --dark_teal: #084c74;
-    --red: #dd6a28;
+    --orange: #dd6a28;
+    --light_orange: #f78c4e;
     --black: #273250;
     --cream: #e7e1d5;
     --white: #f8f5ef;
@@ -53,7 +54,7 @@ body {
     flex-direction: column;
     border-radius: 20px;
     border: 2.5px solid var(--dark_teal);
-    box-shadow: 4px 8px 0px var(--red),
+    box-shadow: 4px 8px 0px var(--orange),
                 8px 14px 0px var(--dark_teal);
     width: min(90vw, 700px);
     aspect-ratio: 1;
@@ -65,7 +66,7 @@ body {
 
 .header {
     flex: 0 0 auto;
-    color: var(--red);
+    color: var(--orange);
     text-shadow: 1.2px 1.2px 0 var(--dark_teal);
 }
 
@@ -141,6 +142,73 @@ body {
     padding: 30px;
 }
 
+.reference-edit-form {
+    display: grid;
+    gap: 10px;
+}
+
+.reference-edit-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 160px) minmax(0, 420px);
+    align-items: center;
+    gap: 12px;
+}
+
+.reference-edit-form input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--dark_teal);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--black);
+    font: inherit;
+}
+
+.reference-edit-form input:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.new-reference-form {
+    display: grid;
+    gap: 10px;
+}
+
+.new-reference-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 160px) minmax(0, 420px);
+    align-items: center;
+    gap: 12px;
+}
+
+.new-reference-row[hidden] {
+    display: none;
+}
+
+.new-reference-form input,
+.new-reference-form select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--dark_teal);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--black);
+    font: inherit;
+}
+
+.new-reference-form input:focus,
+.new-reference-form select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+.new-reference-actions {
+    display: flex;
+    gap: 8px;
+}
+
 .reference-list {
     display: grid;
     gap: 16px;
@@ -174,6 +242,34 @@ body {
 
 .reference-header-button:hover {
     background-color: var(--black);
+}
+
+.reference-orange-button {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--light_orange);
+    color: var(--black);
+    border: 1px solid var(--black);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.reference-white-button-small {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--white);
+    color: var(--black);
+    border: 1px solid var(--black);
+    padding: 2px 5px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 .reference-card {
