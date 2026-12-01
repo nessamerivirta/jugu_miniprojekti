@@ -199,6 +199,14 @@ def delete_reference_route(reference_id):
 @app.route("/export_bibtex")
 def export_bibtex():
     references = get_references()
+
+    if "ids" in request.args:
+        ids = request.args.get("ids").split(",")
+        references = [
+            reference for reference in references
+            if str(reference.id) in ids
+        ]
+
     content = references_to_bibtex(references)
 
     return Response(

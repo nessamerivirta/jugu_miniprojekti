@@ -48,7 +48,7 @@ References
   <div class="references-header">
     <span id="reference-count">{{ references|length }} {{ "item" if references|length == 1 else "items" }}</span>
     <div class="reference-header-actions">
-      <a class="reference-header-button" href="{{ url_for('export_bibtex') }}">
+      <a id="export-bibtex" class="reference-header-button" href="{{ url_for('export_bibtex') }}">
         Export BibTeX
       </a>
       <a class="reference-header-button" href="{{ url_for('new_reference') }}">
@@ -65,6 +65,7 @@ References
         <article
           class="reference-card"
           data-reference-card
+          data-reference-id="{{ reference.id }}"
           data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
         >
           <div class="ref-type">
@@ -122,6 +123,9 @@ References
       });
 
       const visibleCards = [...referenceCards].filter((card) => !card.hidden);
+      const ids = visibleCards.map((card) => card.dataset.referenceId);
+      const exportLink = document.getElementById("export-bibtex");
+      exportLink.href = "{{ url_for('export_bibtex') }}?ids=" + ids.join(",");
       const noSearchResults = document.querySelector("[data-no-search-results]");
 
       referenceCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "item" : "items"}`;
