@@ -1,42 +1,23 @@
 <div id="filterdiv">
-    <table>
-        <tr>
-            <td>
-                <laber for="cbtype">Type</label>
-                <input type="checkbox" id="cbtype" name="cbtype"/>
-            </td>
-            <td>
-                <label for="cbauthor">Author</label>
-                <input type="checkbox" id="cbauthor" name="cbauthor"/>
-            </td>
-            <td>
-                <label for="cbpub_year">Publication year</label>
-                <input type="checkbox" id="cbpub_year" name="cbpub_year"/>
-            </td>
-            <td>
-                <label for="cbtitle">Title</label>
-                <input type="checkbox" id="cbtitle" name="cbtitle"/>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <select id="seltype" name="seltype">
-                    <option value="">All</option>
-                    <option value="book">Books</option>
-                    <option value="article">Articles</option>
-                    <option value="inproceeding">Inproceedings</option>
-                </select>
-            </td>
-            <td>
-                <input type="text" id="txtauthor" name="txtauthor"/>
-            </td>
-            <td>
-                <input type="text" id="txtpub_year" name="txtpub_year"/>
-            </td>
-           <td>
-                <input type="text" id="txttitle" name="txttitle"/>
-            </td>
-        </tr>
-
-    </table>
+    <div class="filter-option">
+        <label for="seltype">Type</label>
+        <select id="seltype" name="seltype">
+            <option value="" selected>All</option>
+            <option value="book">Books</option>
+            <option value="article">Articles</option>
+            <option value="inproceeding">Inproceedings</option>
+        </select>
+    </div>
+    <div class="filter-option">
+        <label for="txtauthor">Author</label>
+        <input type="text" id="txtauthor" name="txtauthor"/>
+    </div>
+    <div class="filter-option">
+        <label for="txtpub_year">Publication year</label>
+        <input type="text" id="txtpub_year" name="txtpub_year"/>
+    </div>
+    <div class="filter-option">
+        <label for="txttitle">Title</label>
+        <input type="text" id="txttitle" name="txttitle"/>
+    </div>
 </div>

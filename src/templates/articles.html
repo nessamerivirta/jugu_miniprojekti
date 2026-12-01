@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Article references</title>
-</head>
-<body>
+{% extends "layout.html" %}
 
+{% block title %}Article references{% endblock %}
+{% block heading %}Article references{% endblock %}
+{% block body %}
   {% if articles %}
     <table border="1">
       <tr>
@@ -34,5 +31,4 @@
     <p>No articles added yet.</p>
   {% endif %}
   <a href="/new_article">Add new article</a>
-</body>
-</html>
+{% endblock %}

@@ -4,6 +4,10 @@
 Add a new reference
 {% endblock %}
 
+{% block heading %}
+Add a new reference
+{% endblock %}
+
 {% block body %}
 
 <h2>Add a new reference</h2>
@@ -18,66 +22,66 @@ Add a new reference
   {% endif %}
 {% endwith %}
 
-<form action="/create_reference" method="post">
-  <label for="type">Type:</label>
-  <select id="type" name="type" required>
-    <option value="book">Book</option>
-    <option value="article">Article</option>
-    <option value="inproceedings">Inproceeding</option>
-  </select>
-  <br>
+<form class="new-reference-form" action="/create_reference" method="post">
+  <div class="new-reference-row">
+    <label for="type">Type:</label>
+    <select id="type" name="type" required>
+      <option value="book">Book</option>
+      <option value="article">Article</option>
+      <option value="inproceedings">Inproceeding</option>
+    </select>
+  </div>
 
-  <label for="citation_key">Citation key:</label>
-  <input type="text" id="citation_key" name="citation_key" required>
-  <br>
+  <div class="new-reference-row">
+    <label for="citation_key">Citation key:</label>
+    <input type="text" id="citation_key" name="citation_key" required>
+  </div>
 
-  <label for="author">Author:</label>
-  <input type="text" id="author" name="author" required>
-  <br>
+  <div class="new-reference-row">
+    <label for="author">Author:</label>
+    <input type="text" id="author" name="author" required>
+  </div>
 
-  <label for="title">Title:</label>
-  <input type="text" id="title" name="title" required>
-  <br>
+  <div class="new-reference-row">
+    <label for="title">Title:</label>
+    <input type="text" id="title" name="title" required>
+  </div>
 
-  <label for="publishing_year">Publishing year:</label>
-  <input type="number" id="publishing_year" name="publishing_year" required>
-  <br>
+  <div class="new-reference-row">
+    <label for="publishing_year">Publishing year:</label>
+    <input type="number" id="publishing_year" name="publishing_year" required>
+  </div>
 
-  <div id="group-publisher">
+  <div class="new-reference-row" id="group-publisher">
     <label for="publisher">Publisher:</label>
     <input type="text" id="publisher" name="publisher">
-    <br>
   </div>
 
-  <div id="group-journal">
+  <div class="new-reference-row" id="group-journal">
     <label for="journal">Journal:</label>
     <input type="text" id="journal" name="journal">
-    <br>
   </div>
 
-  <div id="group-volume">
+  <div class="new-reference-row" id="group-volume">
     <label for="volume">Volume:</label>
     <input type="text" id="volume" name="volume">
-    <br>
   </div>
 
-  <div id="group-pages">
+  <div class="new-reference-row" id="group-pages">
     <label for="pages">Pages:</label>
     <input type="text" id="pages" name="pages">
-    <br>
   </div>
 
-  <div id="group-booktitle">
+  <div class="new-reference-row" id="group-booktitle">
     <label for="booktitle">Book title:</label>
     <input type="text" id="booktitle" name="booktitle">
-    <br>
   </div>
 
-  <button type="submit">
-    Create
-  </button>
+  <div class="new-reference-actions">
+    <button type="submit" class="reference-white-button-small">Create</button>
+    <a class="reference-white-button-small" href="/view_references">Cancel</a>
+  </div>
 </form>
-<a href="/view_references">View saved references</a>
 
 <script>
   const requiredByType = {
