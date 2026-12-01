@@ -3,7 +3,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import app as app_module
-from repositories.reference_repository import get_references, get_reference, create_reference, update_reference
+from repositories.reference_repository import get_references, get_reference, create_reference, update_reference, delete_reference, get_update_mainview
 from sqlalchemy.exc import IntegrityError
 
 
@@ -443,6 +443,99 @@ class TestUpdateReference(unittest.TestCase):
             update_reference(1, self.reference)
 
         mock_db.session.commit.assert_not_called()
+
+class TestDeleteReference(unittest.TestCase):
+    @patch("repositories.reference_repository.db")
+    def test_passes_reference_id_to_query(self, mock_db):
+        delete_reference(7)
+
+        parameters = mock_db.session.execute.call_args[0][1]
+        self.assertEqual(parameters, {"reference_id": 7})
+
+    @patch("repositories.reference_repository.db")
+    def test_runs_a_delete_statement(self, mock_db):
+        delete_reference(7)
+
+        sql = str(mock_db.session.execute.call_args[0][0])
+        self.assertIn("DELETE FROM references_table", sql)
+
+    @patch("repositories.reference_repository.db")
+    def test_commits_after_executing(self, mock_db):
+        delete_reference(7)
+
+        mock_db.session.commit.assert_called_once()
+        call_names = [call[0] for call in mock_db.session.method_calls]
+        self.assertEqual(call_names, ["execute", "commit"])
+
+class TestGetUpdateMainview(unittest.TestCase):
+    def get_parameters(self, mock_db):
+        return mock_db.session.execute.call_args[0][1]
+
+    @patch("repositories.reference_repository.db")
+    def test_returns_rows_from_database(self, mock_db):
+        row = SimpleNamespace(id=1, title="Clean Code")
+        mock_db.session.execute.return_value.fetchall.return_value = [row]
+
+        result = get_update_mainview({})
+
+        self.assertEqual(result, [row])
+
+    @patch("repositories.reference_repository.db")
+    def test_no_filters_when_json_is_empty(self, mock_db):
+        get_update_mainview({})
+
+        parameters = self.get_parameters(mock_db)
+        self.assertFalse(parameters["filter_type"])
+        self.assertFalse(parameters["filter_author"])
+        self.assertFalse(parameters["filter_title"])
+        self.assertFalse(parameters["filter_year"])
+        self.assertEqual(parameters["author"], "%%")
+        self.assertEqual(parameters["publishing_year"], "")
+
+    @patch("repositories.reference_repository.db")
+    def test_author_filter_is_enabled_and_wrapped_in_wildcards(self, mock_db):
+        get_update_mainview({"author": {"enabled": True, "value": "Martin"}})
+
+        parameters = self.get_parameters(mock_db)
+        self.assertTrue(parameters["filter_author"])
+        self.assertEqual(parameters["author"], "%Martin%")
+        self.assertFalse(parameters["filter_type"])
+        self.assertFalse(parameters["filter_title"])
+        self.assertFalse(parameters["filter_year"])
+
+    @patch("repositories.reference_repository.db")
+    def test_all_filters_are_passed_to_query(self, mock_db):
+        get_update_mainview({
+            "type": {"enabled": True, "value": "book"},
+            "author": {"enabled": True, "value": "Martin"},
+            "title": {"enabled": True, "value": "Clean"},
+            "publishing_year": {"enabled": True, "value": 2008},
+        })
+
+        parameters = self.get_parameters(mock_db)
+        self.assertTrue(parameters["filter_type"])
+        self.assertTrue(parameters["filter_author"])
+        self.assertTrue(parameters["filter_title"])
+        self.assertTrue(parameters["filter_year"])
+        self.assertEqual(parameters["type"], "%book%")
+        self.assertEqual(parameters["author"], "%Martin%")
+        self.assertEqual(parameters["title"], "%Clean%")
+        self.assertEqual(parameters["publishing_year"], 2008)
+
+    @patch("repositories.reference_repository.db")
+    def test_year_is_not_wrapped_in_wildcards(self, mock_db):
+        get_update_mainview({"publishing_year": {"enabled": True, "value": 2008}})
+
+        parameters = self.get_parameters(mock_db)
+        self.assertEqual(parameters["publishing_year"], 2008)
+
+    @patch("repositories.reference_repository.db")
+    def test_value_is_passed_even_when_filter_is_disabled(self, mock_db):
+        get_update_mainview({"title": {"enabled": False, "value": "Clean"}})
+
+        parameters = self.get_parameters(mock_db)
+        self.assertFalse(parameters["filter_title"])
+        self.assertEqual(parameters["title"], "%Clean%")
 
 if __name__ == "__main__":
     unittest.main()
