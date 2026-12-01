@@ -11,7 +11,7 @@ from repositories.article_repository import create_article, get_articles
 from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
 from entities.book import Book
 from entities.article import Article
-from bibtex_export import books_to_bibtex
+from bibtex_export import references_to_bibtex
 from entities.inproceeding import Inproceeding
 
 @app.route("/")
@@ -198,8 +198,8 @@ def delete_reference_route(reference_id):
 
 @app.route("/export_bibtex")
 def export_bibtex():
-    books = get_books()
-    content = books_to_bibtex(books)
+    references = get_references()
+    content = references_to_bibtex(references)
 
     return Response(
         content,
