@@ -476,66 +476,42 @@ class TestGetUpdateMainview(unittest.TestCase):
         row = SimpleNamespace(id=1, title="Clean Code")
         mock_db.session.execute.return_value.fetchall.return_value = [row]
 
-        result = get_update_mainview({})
-
-        self.assertEqual(result, [row])
+        self.assertEqual(get_update_mainview({}), [row])
 
     @patch("repositories.reference_repository.db")
-    def test_no_filters_when_json_is_empty(self, mock_db):
+    def test_empty_json_gives_empty_filters(self, mock_db):
         get_update_mainview({})
 
-        parameters = self.get_parameters(mock_db)
-        self.assertFalse(parameters["filter_type"])
-        self.assertFalse(parameters["filter_author"])
-        self.assertFalse(parameters["filter_title"])
-        self.assertFalse(parameters["filter_year"])
-        self.assertEqual(parameters["author"], "%%")
-        self.assertEqual(parameters["publishing_year"], "")
-
-    @patch("repositories.reference_repository.db")
-    def test_author_filter_is_enabled_and_wrapped_in_wildcards(self, mock_db):
-        get_update_mainview({"author": {"enabled": True, "value": "Martin"}})
-
-        parameters = self.get_parameters(mock_db)
-        self.assertTrue(parameters["filter_author"])
-        self.assertEqual(parameters["author"], "%Martin%")
-        self.assertFalse(parameters["filter_type"])
-        self.assertFalse(parameters["filter_title"])
-        self.assertFalse(parameters["filter_year"])
-
-    @patch("repositories.reference_repository.db")
-    def test_all_filters_are_passed_to_query(self, mock_db):
-        get_update_mainview({
-            "type": {"enabled": True, "value": "book"},
-            "author": {"enabled": True, "value": "Martin"},
-            "title": {"enabled": True, "value": "Clean"},
-            "publishing_year": {"enabled": True, "value": 2008},
+        self.assertEqual(self.get_parameters(mock_db), {
+            "type": "",
+            "author": "",
+            "title": "",
+            "publishing_year": "",
         })
 
+    @patch("repositories.reference_repository.db")
+    def test_text_filters_are_wrapped_in_wildcards(self, mock_db):
+        get_update_mainview({"author": "Martin", "title": "Clean"})
+
         parameters = self.get_parameters(mock_db)
-        self.assertTrue(parameters["filter_type"])
-        self.assertTrue(parameters["filter_author"])
-        self.assertTrue(parameters["filter_title"])
-        self.assertTrue(parameters["filter_year"])
-        self.assertEqual(parameters["type"], "%book%")
         self.assertEqual(parameters["author"], "%Martin%")
         self.assertEqual(parameters["title"], "%Clean%")
-        self.assertEqual(parameters["publishing_year"], 2008)
 
     @patch("repositories.reference_repository.db")
-    def test_year_is_not_wrapped_in_wildcards(self, mock_db):
-        get_update_mainview({"publishing_year": {"enabled": True, "value": 2008}})
+    def test_type_and_year_are_not_wrapped_in_wildcards(self, mock_db):
+        get_update_mainview({"type": "book", "publishing_year": "2008"})
 
         parameters = self.get_parameters(mock_db)
-        self.assertEqual(parameters["publishing_year"], 2008)
+        self.assertEqual(parameters["type"], "book")
+        self.assertEqual(parameters["publishing_year"], "2008")
 
     @patch("repositories.reference_repository.db")
-    def test_value_is_passed_even_when_filter_is_disabled(self, mock_db):
-        get_update_mainview({"title": {"enabled": False, "value": "Clean"}})
+    def test_whitespace_is_stripped(self, mock_db):
+        get_update_mainview({"author": "  Martin  ", "type": " book "})
 
         parameters = self.get_parameters(mock_db)
-        self.assertFalse(parameters["filter_title"])
-        self.assertEqual(parameters["title"], "%Clean%")
+        self.assertEqual(parameters["author"], "%Martin%")
+        self.assertEqual(parameters["type"], "book")
 
 if __name__ == "__main__":
     unittest.main()
