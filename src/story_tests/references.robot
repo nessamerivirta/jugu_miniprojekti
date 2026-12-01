@@ -11,17 +11,17 @@ At the start there are no references
 
 At the start there is add new reference button
     Go To  ${HOME_URL}
-    Get Text  body  *=  Add new reference
+    Get Text  body  *=  + Add New Reference
 
 User can open edit page
     Create Book  robotedit  Test Author  Robot Test Book  2026  Test Publisher
 
-    Get Text  body  *=  Number of references: 1
+    Get Text  body  *=  1 item
     Get Text  body  *=  Robot Test Book
 
     Click    button >> text=Edit
     Get Url  *=  ${HOME_URL}/edit_reference/1
-    Get Text  body  *=  Edit Robot Test Book
+    Get Text  body  *=  Robot Test Book
     Get Attribute  [name="citation_key"]  value  ==  robotedit
     Get Attribute  [name="author"]  value  ==  Test Author
     Get Attribute  [name="title"]  value  ==  Robot Test Book
@@ -43,6 +43,7 @@ User can edit reference
     Get Text  body  *=  roboteditafter
     Get Text  body  *=  Updated Author
     Get Text  body  *=  Updated Book Title
+    Open Reference Details  roboteditafter
     Get Text  body  *=  2024
     Click  button >> text=Edit
     Get Attribute  [name="publisher"]  value  ==  Updated Publisher
@@ -66,6 +67,7 @@ User can edit article reference
     Get Text  body  *=  roboteditafter
     Get Text  body  *=  Updated Author
     Get Text  body  *=  Updated Article Title
+    Open Reference Details  roboteditafter
     Get Text  body  *=  2024
     Click  button >> text=Edit
     Get Attribute  [name="journal"]  value  ==  Updated Journal
@@ -90,6 +92,7 @@ User can edit inproceeding reference
     Get Text  body  *=  roboteditedproceeding
     Get Text  body  *=  Updated Author
     Get Text  body  *=  Updated Proceedings Title
+    Open Reference Details  roboteditedproceeding
     Get Text  body  *=  2024
     Click  button >> text=Edit
     Get Attribute  [name="booktitle"]  value  ==  Updated Book Title
@@ -101,7 +104,7 @@ User can edit inproceeding reference
 User can delete a reference
     Create Book  robotdelete123  Test Author  Robot Test Book  2026  Test Publisher
 
-    Get Text  body  *=  Number of references: 1
+    Get Text  body  *=  1 item
     Get Text  body  *=  Robot Test Book
 
     Delete Reference  robotdelete123
