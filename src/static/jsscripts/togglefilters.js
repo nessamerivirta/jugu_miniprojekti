@@ -1,4 +1,5 @@
 const divFilter = document.getElementById("divfilter");
+const filterBox = document.getElementById("filter-box");
 const txtError = document.getElementById("txterror");
 
 const toggleBtn = document.getElementById("btntoggle");
@@ -19,7 +20,8 @@ fetch(`/static/${encodeURIComponent(file)}`)
   });
 
 toggleBtn.addEventListener('click', () => {
-    divFilter.classList.toggle('hide');
+    const isHidden = filterBox.classList.toggle('hide');
+    toggleBtn.setAttribute("aria-expanded", String(!isHidden));
 });
 
 updateBtn.addEventListener('click', async (event) => {
@@ -30,22 +32,10 @@ updateBtn.addEventListener('click', async (event) => {
     }
 
     const filters = {
-        type: {
-            enabled: divFilter.querySelector("#cbtype").checked,
-            value: divFilter.querySelector("#seltype").value.trim()
-        },
-        author: {
-            enabled: divFilter.querySelector("#cbauthor").checked,
-            value: divFilter.querySelector("#txtauthor").value.trim()
-        },
-        publishing_year: {
-            enabled: divFilter.querySelector("#cbpub_year").checked,
-            value: divFilter.querySelector("#txtpub_year").value.trim()
-        },
-        title: {
-            enabled: divFilter.querySelector("#cbtitle").checked,
-            value: divFilter.querySelector("#txttitle").value.trim()
-        }
+        type: divFilter.querySelector("#seltype").value.trim(),
+        author: divFilter.querySelector("#txtauthor").value.trim(),
+        publishing_year: divFilter.querySelector("#txtpub_year").value.trim(),
+        title: divFilter.querySelector("#txttitle").value.trim()
     };
 
     try
@@ -74,6 +64,7 @@ updateBtn.addEventListener('click', async (event) => {
 
         // Use result to update the main view.
         currentResults.replaceWith(updatedResults);
+        document.dispatchEvent(new Event("referencesupdated"));
     }
     catch (error)
     {

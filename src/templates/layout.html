@@ -6,9 +6,23 @@
       name="viewport"
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
-    <title>{% block title %}{% endblock %}</title>
+    <title>{% block title %}References{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
   </head>
+
   <body>
-    {% block body %}{% endblock %}
+    <div class="logo">JUGU</div>
+    <main class="page">
+      <header class="header">
+        <h1>{% block heading %}{% endblock %}</h1>
+      </header>
+      <div class="navigation">
+        {% block navigation %}
+        {% endblock %}
+      </div>
+      <div class="content">
+        {% block body %}{% endblock %}
+      </div>
+    </main>
   </body>
 </html>

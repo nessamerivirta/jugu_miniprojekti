@@ -25,7 +25,7 @@ Reset Database
 Open And Fill Reference Form
     [Arguments]  ${type}  ${citation_key}  ${author}  ${title}  ${publishing_year}
     Go To  ${HOME_URL}
-    Click  text=Add new reference
+    Click  text=+ Add New Reference
     Select Options By  [name="type"]  value  ${type}
     Fill Text  [name="citation_key"]  ${citation_key}
     Fill Text  [name="author"]  ${author}
@@ -54,8 +54,8 @@ Create Inproceeding
 
 Delete Reference
     [Arguments]  ${citation_key}
-    Click  //tr[td[contains(text(), '${citation_key}')]]//button[normalize-space()='Delete']
+    Click  //article[.//div[contains(@class, 'cit-key') and contains(normalize-space(), '${citation_key}')]]//button[normalize-space()='Delete']
 
-(Un)Check Checkbox
-    [Arguments]  ${identifier}
-    Click  ${identifier}
+Open Reference Details
+    [Arguments]  ${citation_key}
+    Click  //article[.//div[contains(@class, 'cit-key') and contains(normalize-space(), '${citation_key}')]]//summary

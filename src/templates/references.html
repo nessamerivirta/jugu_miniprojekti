@@ -4,83 +4,133 @@
 References
 {% endblock %}
 
+{% block heading %}
+References
+{% endblock %}
+
+{% block navigation %}
+  <div class="reference-toolbar">
+    <input
+      class="reference-search"
+      id="reference-search"
+      type="search"
+      placeholder="Search references..."
+      aria-label="Search references"
+    >
+
+    <script type="text/javascript" src="{{ url_for('static', filename='jsscripts/togglefilters.js') }}" defer></script>
+
+    <div id="divtoggle">
+      <button id="btntoggle" name="btntoggle" class="reference-header-button"
+              aria-controls="filter-box" aria-expanded="false">
+        Filters
+      </button>
+    </div>
+
+    <div id="filter-box" class="filter-box hide">
+      <div id="divfilename" hidden="true">
+        <textarea id="txtfilename" name="txtfilename">filters.html</textarea>
+      </div>
+      <div id="diverror" hidden="true">
+        <textarea id="txterror" name="txterror"></textarea>
+      </div>
+
+      <div id="divfilter"></div>
+      <button id="btnupdate" name="btnupdate" class="reference-orange-button">
+        Update
+      </button>
+    </div>
+  </div>
+
+{% endblock  %}
+
 {% block body %}
-
-<h2>References</h2>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>General references</title>
-  <style>
-    .hide {
-      display: none;
-    }
-  </style>
-
-  <script type="text/javascript" src="{{ url_for('static', filename='jsscripts/togglefilters.js') }}" defer></script>
-
-</head>
-<body>
-
-  <div id="divtoggle">
-    <input type="button" id="btntoggle" name="btntoggle" value="Filters" />
-    <input type="button" id="btnupdate" name="btnupdate" value="Update" />
-  </div>
-  <div id="divfilename" hidden="true">
-    <textarea id="txtfilename" name="txtfilename">filters.html</textarea>
-  </div>
-  <div id="diverror" hidden="true">
-    <textarea id="txterror" name="txterror">
-    </textarea>
+  <div class="references-header">
+    <span id="reference-count">{{ references|length }} {{ "item" if references|length == 1 else "items" }}</span>
+    <div class="reference-header-actions">
+      <a class="reference-header-button" href="{{ url_for('export_bibtex') }}">
+        Export BibTeX
+      </a>
+      <a class="reference-header-button" href="{{ url_for('new_reference') }}">
+        + Add New Reference
+      </a>
+    </div>
   </div>
 
-  <div id="divfilter">
-  </div>
 
   <div id="reference-results">
+    {% if references %}
+      <div class="reference-list">
+        {% for reference in references %}
+        <article
+          class="reference-card"
+          data-reference-card
+          data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
+        >
+          <div class="ref-type">
+            {{ reference.type}}
+          </div>
+          <h2>{{ reference.title }}</h2>
+          <p>AUTHOR: {{ reference.author }}</p>
+          <div class="cit-key">
+          {{ reference.citation_key }}
+          </div>
 
-  {% if references %}
-    <p>Number of references: {{ references|length }}</p>
+          <details class="reference-details">
+            <summary>View details</summary>
+            <div class="reference-details-content">
+              <p>Year: {{ reference.publishing_year }}</p>
+              {% if reference.type == "book" %}
+                <p>Publisher: {{ reference.publisher }}</p>
+              {% elif reference.type == "article" %}
+                <p>Journal: {{ reference.journal }}</p>
+                <p>Volume: {{ reference.volume }}</p>
+                <p>Pages: {{ reference.pages }}</p>
+              {% elif reference.type == "inproceeding" %}
+                <p>Book title: {{ reference.booktitle }}</p>
+              {% endif %}
+            </div>
+          </details>
 
-    <table border="1">
-      <tr>
-        <th>Type</th>
-        <th>Citation key</th>
-        <th>Author</th>
-        <th>Title</th>
-        <th>Publishing year</th>
-        <th>Edit</th>
-        <th>Delete</th>
-      </tr>
-      {% for reference in references %}
-        <tr>
-          <td>{{ reference.type }}</td>
-          <td>{{ reference.citation_key }}</td>
-          <td>{{ reference.author }}</td>
-          <td>{{ reference.title }}</td>
-          <td>{{ reference.publishing_year }}</td>
-          <td>
+          <div class="reference-actions">
             <form action="/edit_reference/{{ reference.id }}" method="GET">
-              <button type="submit">Edit</button>
+              <button type="submit" class="reference-white-button-small">Edit</button>
             </form>
-          </td>
-          <td>
             <form action="/delete_reference/{{ reference.id }}" method="POST">
-              <button type="submit">Delete</button>
+              <button type="submit" class="reference-white-button-small">Delete</button>
             </form>
-          </td>
-        </tr>
-      {% endfor %}
-    </table>
+          </div>
+        </article>
+        {% endfor %}
+        <p data-no-search-results hidden>No references found.</p>
+      </div>
+    {% else %}
+      <p>No references added yet.</p>
+    {% endif %}
+  </div>
 
-  {% else %}
-    <p>No references added yet.</p>
-  {% endif %}
-  <a href="/new_reference">Add new reference</a>
-  <p></p>
-  <a href="/export_bibtex">Export BibTeX</a>
-</body>
-</html>
+  <script>
+    const searchInput = document.getElementById("reference-search");
+    const referenceCount = document.getElementById("reference-count");
+
+    const updateReferenceCount = () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      const referenceCards = document.querySelectorAll("[data-reference-card]");
+
+      referenceCards.forEach((card) => {
+        card.hidden = !card.dataset.search.toLocaleLowerCase().includes(query);
+      });
+
+      const visibleCards = [...referenceCards].filter((card) => !card.hidden);
+      const noSearchResults = document.querySelector("[data-no-search-results]");
+
+      referenceCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "item" : "items"}`;
+      if (noSearchResults) noSearchResults.hidden = visibleCards.length > 0;
+    };
+
+    searchInput.addEventListener("input", updateReferenceCount);
+    document.addEventListener("referencesupdated", updateReferenceCount);
+    updateReferenceCount();
+  </script>
 
 {% endblock %}
