@@ -25,6 +25,10 @@ body {
         );
 }
 
+.hide {
+    display: none;
+}
+
 .logo {
     position: absolute;
     top: 40px;
@@ -59,7 +63,7 @@ body {
 .header {
     flex: 0 0 auto;
     color: var(--red);
-    text-shadow: 1.2px 1.2px 0.2px rgba(3, 2, 2, 0.4);
+    text-shadow: 1.2px 1.2px 0 var(--dark_teal);
 }
 
 .navigation {
@@ -68,7 +72,7 @@ body {
 
 .reference-search {
     box-sizing: border-box;
-    width: 100%;
+    width: 80%;
     padding: 8px 10px;
     border: 1px solid var(--dark_teal);
     border-radius: 6px;

@@ -16,6 +16,24 @@ References
     placeholder="Search references..."
     aria-label="Search references"
   >
+
+  <script type="text/javascript" src="{{ url_for('static', filename='jsscripts/togglefilters.js') }}" defer></script>
+  
+  <div id="divtoggle">
+    <input type="button" id="btntoggle" name="btntoggle" value="Filters" />
+    <input type="button" id="btnupdate" name="btnupdate" value="Update" />
+  </div>
+  <div id="divfilename" hidden="true">
+    <textarea id="txtfilename" name="txtfilename">filters.html</textarea>
+  </div>
+  <div id="diverror" hidden="true">
+    <textarea id="txterror" name="txterror">
+    </textarea>
+  </div>
+  
+  <div id="divfilter">
+  </div>
+
 {% endblock  %}
 
 {% block body %}
@@ -34,7 +52,10 @@ References
       </a>
     </div>
   </div>
-  {% if references %}
+
+
+  <div id="reference-results">
+    {% if references %}
       <div class="reference-list">
         {% for reference in references %}
         <article
@@ -79,9 +100,10 @@ References
         {% endfor %}
         <p data-no-search-results hidden>No references found.</p>
       </div>
-  {% else %}
-    <p>No references added yet.</p>
-  {% endif %}
+    {% else %}
+      <p>No references added yet.</p>
+    {% endif %}
+  </div>
 
   <script>
     const searchInput = document.getElementById("reference-search");

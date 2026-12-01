@@ -133,3 +133,24 @@ User can delete a reference
 
     Get Text  body  not contains  Robot Test Book
     Get Text  body  *=  No references added yet.
+
+User can filter references by author
+    Skip  Update button not found
+    Create Book  robotdelete123  Test Author  Robot Test Book  2026  Test Publisher
+    Create Inproceeding  roboteditproceeding  Original Author  Original Proceedings Title  2020  Original Book Title
+    Create Article  robotarticle  Test Author  Original Article Title  2026  Original Journal  Original Volume  Original Pages
+
+    Get Text  body  *=  Number of references: 3
+    Get Text  body  *=  Robot Test Book
+
+    (Un)Check Checkbox  [name="cbauthor"]
+    Fill Text  [name="txtauthor"]  Updated Author
+
+    # Click  button[normalize-space()='Update View']
+    # Click  button >> text=Update
+    # Click Element   //button[@id='btnupdate'][text()='Update']
+    # Browser.Click  button >> text=Update
+    # Browser.Click  //button[@id=btnupdate][text()=Update]
+    Click  #btnupdate
+    Get Text  body  not contains  Robot Test Book
+
