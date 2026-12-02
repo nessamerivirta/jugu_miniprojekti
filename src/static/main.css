@@ -114,6 +114,16 @@ body {
     gap: 4px;
 }
 
+.filter-option-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-option-heading input[type="checkbox"] {
+    margin: 0;
+}
+
 .reference-search {
     box-sizing: border-box;
     flex: 1;

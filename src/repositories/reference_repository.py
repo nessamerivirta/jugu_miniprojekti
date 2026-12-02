@@ -120,10 +120,10 @@ def delete_reference(reference_id):
     db.session.commit()
 
 def get_update_mainview(json_data):
-    type_filter = json_data.get("type", "").strip()
-    author_filter = json_data.get("author", "").strip()
-    title_filter = json_data.get("title", "").strip()
-    year_filter = json_data.get("publishing_year", "").strip()
+    type_filter = json_data.get("type", {})
+    author_filter = json_data.get("author", {})
+    title_filter = json_data.get("title", {})
+    year_filter = json_data.get("publishing_year", {})
 
     sql = text("""
         SELECT r.id, r.type,
@@ -137,16 +137,20 @@ def get_update_mainview(json_data):
         LEFT JOIN articles as a ON a.reference_id = r.id
         LEFT JOIN inproceedings as i ON i.reference_id = r.id
         WHERE
-            (:type = '' OR r.type = :type) AND
-            (:author = '' OR r.author LIKE :author) AND
-            (:title = '' OR r.title LIKE :title) AND
-            (:publishing_year = '' OR r.publishing_year = :publishing_year)
+            (:filter_type = 0 OR :type = '' OR r.type = :type) AND
+            (:filter_author = 0 OR :author = '' OR r.author LIKE :author) AND
+            (:filter_title = 0 OR :title = '' OR r.title LIKE :title) AND
+            (:filter_year = 0 OR :publishing_year = '' OR r.publishing_year = :publishing_year)
         ORDER BY r.author, r.publishing_year
         """)
 
     return db.session.execute(sql, {
-        "type": type_filter,
-        "author": f"%{author_filter}%" if author_filter else "",
-        "title": f"%{title_filter}%" if title_filter else "",
-        "publishing_year": year_filter
+        "filter_type": type_filter.get("enabled", False),
+        "type": type_filter.get("value", "").strip(),
+        "filter_author": author_filter.get("enabled", False),
+        "author": f"%{author_filter.get('value', '').strip()}%",
+        "filter_title": title_filter.get("enabled", False),
+        "title": f"%{title_filter.get('value', '').strip()}%",
+        "filter_year": year_filter.get("enabled", False),
+        "publishing_year": year_filter.get("value", "").strip()
     }).fetchall()
