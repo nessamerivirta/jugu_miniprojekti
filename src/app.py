@@ -67,21 +67,15 @@ def reference_creation():
             flash("Fill in all the fields")
             return redirect("/new_reference")
 
-        book = Book(
+        reference = Book(
             citation_key,
             author,
             title,
             publishing_year,
             publisher
         )
-    
-        try:
-            # TODO: validate_book(content)
-            create_book(book)
-            return redirect("/view_references")
-        except Exception as error:
-            flash(str(error))
-            return  redirect("/new_reference")
+        # TODO: validate_book(content)
+        create_reference_for_type = create_book
 
     elif reference_type == "article":
         if not journal or not volume or not pages:
@@ -89,7 +83,7 @@ def reference_creation():
             flash("Fill in all the fields")
             return redirect("/new_reference")
         
-        article = Article(
+        reference = Article(
             citation_key,
             author,
             title,
@@ -98,13 +92,8 @@ def reference_creation():
             volume,
             pages
         )
-        try:
-            # TODO: validate_article(content)
-            create_article(article)
-            return redirect("/view_references")
-        except Exception as error:
-            flash(str(error))
-            return  redirect("/new_reference")
+        # TODO: validate_article(content)
+        create_reference_for_type = create_article
 
     elif reference_type == "inproceedings":
         if not booktitle:
@@ -112,20 +101,25 @@ def reference_creation():
             flash("Fill in all the fields")
             return redirect("/new_reference")
         
-        inproceeding = Inproceeding(
+        reference = Inproceeding(
             citation_key,
             author,
             title,
             publishing_year,
             booktitle
         )
-        try:
-            # TODO: validate_inproceeding(content)
-            create_inproceeding(inproceeding)
-            return redirect("/view_references")
-        except Exception as error:
-            flash(str(error))
-            return  redirect("/new_reference")
+        # TODO: validate_inproceeding(content)
+        create_reference_for_type = create_inproceeding
+
+    try:
+        create_reference_for_type(reference)
+        return redirect("/view_references")
+    except IntegrityError:
+        flash("A reference with that citation key already exists.")
+        return redirect("/new_reference")
+    except Exception as error:
+        flash(str(error))
+        return redirect("/new_reference")
 
 @app.route("/edit_reference/<int:reference_id>", methods=["GET", "POST"])
 def edit_reference(reference_id):
