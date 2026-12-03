@@ -54,6 +54,7 @@ Create Inproceeding
 
 Delete Reference
     [Arguments]  ${citation_key}
+    Handle Future Dialogs  ACCEPT
     Click  //article[.//div[contains(@class, 'cit-key') and contains(normalize-space(), '${citation_key}')]]//button[normalize-space()='Delete']
 
 Open Reference Details
