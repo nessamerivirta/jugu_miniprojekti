@@ -146,11 +146,11 @@ def get_update_mainview(json_data):
 
     return db.session.execute(sql, {
         "filter_type": type_filter.get("enabled", False),
-        "type": type_filter.get("value", "").strip(),
         "filter_author": author_filter.get("enabled", False),
-        "author": f"%{author_filter.get('value', '').strip()}%",
         "filter_title": title_filter.get("enabled", False),
-        "title": f"%{title_filter.get('value', '').strip()}%",
         "filter_year": year_filter.get("enabled", False),
+        "type": type_filter.get("value", "").strip(),
+        "author": f"%{author_filter.get('value', '').strip()}%",
+        "title": f"%{title_filter.get('value', '').strip()}%",
         "publishing_year": year_filter.get("value", "").strip()
     }).fetchall()
