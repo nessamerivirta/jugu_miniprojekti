@@ -39,6 +39,7 @@ disable = [
     "missing-function-docstring",
     "missing-class-docstring",
 ]
+fail-under = 7.0
 
 [tool.coverage.run]
 source = ["src"]
