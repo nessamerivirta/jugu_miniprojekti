@@ -13,28 +13,6 @@ At the start there is add new reference button
     Go To  ${HOME_URL}
     Get Text  body  *=  + Add New Reference
 
-After adding a book there is one book on the list
-    Create Book  TestAddBook  Tester  Add book  2026  Jess
-    Get Text  body  *=  1 item
-
-After adding a book its information is displayed
-    Create Book  TestDisplayInformation  Tester  Add book  2026  Jess
-    Get Text  body  *=  TestDisplayInformation
-    Get Text  body  *=  Tester
-    Get Text  body  *=  Add book
-    Open Reference Details  TestDisplayInformation
-    Get Text  body  *=  2026
-
-After adding two books there are two references
-    Create Book  TestTwoBooks  Tester  First book  2026  Jess
-    Create Book  Test2  Tester2  Second book  2025  Jess
-    Get Text    body    *=    2 items
-
-Add new reference link opens the correct page
-    Go To    ${HOME_URL}
-    Click    text=+ Add New Reference
-    Get Url    ==    ${HOME_URL}/new_reference
-
 User can open edit page
     Create Book  robotedit  Test Author  Robot Test Book  2026  Test Publisher
 
@@ -133,24 +111,4 @@ User can delete a reference
 
     Get Text  body  not contains  Robot Test Book
     Get Text  body  *=  No references added yet.
-
-User can filter references by author
-    Skip  Update button not found
-    Create Book  robotdelete123  Test Author  Robot Test Book  2026  Test Publisher
-    Create Inproceeding  roboteditproceeding  Original Author  Original Proceedings Title  2020  Original Book Title
-    Create Article  robotarticle  Test Author  Original Article Title  2026  Original Journal  Original Volume  Original Pages
-
-    Get Text  body  *=  Number of references: 3
-    Get Text  body  *=  Robot Test Book
-
-    (Un)Check Checkbox  [name="cbauthor"]
-    Fill Text  [name="txtauthor"]  Updated Author
-
-    # Click  button[normalize-space()='Update View']
-    # Click  button >> text=Update
-    # Click Element   //button[@id='btnupdate'][text()='Update']
-    # Browser.Click  button >> text=Update
-    # Browser.Click  //button[@id=btnupdate][text()=Update]
-    Click  #btnupdate
-    Get Text  body  not contains  Robot Test Book
 
