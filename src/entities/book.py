@@ -1,4 +1,4 @@
-class Book:
+class Book: # pylint: disable=too-many-instance-attributes, too-few-public-methods
     def __init__(self, citation_key, author, title, publishing_year, publisher):
         self.type = "book"
         self.citation_key = citation_key
