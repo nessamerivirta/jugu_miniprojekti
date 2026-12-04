@@ -97,7 +97,7 @@ References
             <form action="/edit_reference/{{ reference.id }}" method="GET">
               <button type="submit" class="reference-white-button-small">Edit</button>
             </form>
-            <form action="/delete_reference/{{ reference.id }}" method="POST">
+            <form action="/delete_reference/{{ reference.id }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this item?');">
               <button type="submit" class="reference-white-button-small">Delete</button>
             </form>
           </div>

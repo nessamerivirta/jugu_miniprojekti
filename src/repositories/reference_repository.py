@@ -10,14 +10,18 @@ def create_reference(reference):
             (:type, :citation_key, :author, :title, :publishing_year)
         """)
 
-    db.session.execute(sql, {
-            "type": reference.type,
-            "citation_key": reference.citation_key,
-            "author": reference.author,
-            "title": reference.title,
-            "publishing_year": reference.publishing_year
-        })
-    db.session.commit()
+    try:
+        db.session.execute(sql, {
+                "type": reference.type,
+                "citation_key": reference.citation_key,
+                "author": reference.author,
+                "title": reference.title,
+                "publishing_year": reference.publishing_year
+            })
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        raise
 
 def get_references():
     sql = text("""
