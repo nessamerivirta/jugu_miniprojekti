@@ -17,6 +17,8 @@ User can filter references by author and none refs found
     # (Un)Check Checkbox  [name="cbauthor"]
 
     Click  [name="btntoggle"]
+    Check Checkbox  [name="cbauthor"]
+
     Fill Text  [name="txtauthor"]  Updated Author
 
     Click  [name=btnupdate]
@@ -35,6 +37,9 @@ User can filter references by author and two refs found
 
     # (Un)Check Checkbox  [name="cbauthor"]
     Click  [name="btntoggle"]
+
+    Check Checkbox  [name="cbauthor"]
+
     Fill Text  [name="txtauthor"]  Test Author
 
     Click  [name=btnupdate]
@@ -55,6 +60,9 @@ User can filter references by title and one ref found
     # (Un)Check Checkbox  [name="cbtitle"]
     # Browser.Uncheck Checkbox  [name="cbtitle"]
     Click  [name="btntoggle"]
+
+    Check Checkbox  [name="cbtitle"]
+
     Fill Text  [name="txttitle"]  Original Proceedings Title
 
     Click  [name=btnupdate]
@@ -75,6 +83,8 @@ User can filter references by type book and one ref found
     # (Un)Check Checkbox  [name="cbtype"]
 
     Click  [name="btntoggle"]
+    Check Checkbox  [name="cbtype"]
+
     Select Options By  [name="seltype"]  value  book
 
     Click  [name=btnupdate]
@@ -93,6 +103,8 @@ User can filter references by type inproceeding and one ref found
     # (Un)Check Checkbox  [name="cbtype"]
 
     Click  [name="btntoggle"]
+    Check Checkbox  [name="cbtype"]
+
     Select Options By  [name="seltype"]  value  inproceeding
 
     Click  [name=btnupdate]
@@ -114,6 +126,8 @@ User can filter references by type article and two refs found
     # (Un)Check Checkbox  [name="cbtype"]
 
     Click  [name="btntoggle"]
+    Check Checkbox  [name="cbtype"]
+
     Select Options By  [name="seltype"]  value  article
 
     Click  [name=btnupdate]
@@ -136,6 +150,8 @@ User can filter references by year and two refs found
     # (Un)Check Checkbox  [name="cbpub_year"]
 
     Click  [name="btntoggle"]
+    Check Checkbox  [name="cbpub_year"]
+
     Fill Text  [name="txtpub_year"]  2020
 
     Click  [name=btnupdate]
