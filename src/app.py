@@ -2,6 +2,10 @@ from flask import redirect, render_template, request, jsonify, flash, Response
 from sqlalchemy.exc import IntegrityError
 from db_helper import reset_db
 from config import app, test_env
+from entities.book import Book
+from entities.article import Article
+from entities.inproceeding import Inproceeding
+from bibtex_export import references_to_bibtex
 from repositories.book_repository import create_book, get_books
 from repositories.reference_repository import (
     get_references, get_reference,
@@ -9,10 +13,6 @@ from repositories.reference_repository import (
 )
 from repositories.article_repository import create_article, get_articles
 from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
-from entities.book import Book
-from entities.article import Article
-from entities.inproceeding import Inproceeding
-from bibtex_export import references_to_bibtex
 
 @app.route("/")
 def index():
@@ -111,12 +111,16 @@ def reference_creation():
 
         create_reference_for_type = create_inproceeding
 
+    else:
+        flash("Unknown reference type")
+        return redirect("/new_reference")
+
     try:
         create_reference_for_type(reference)
         return redirect("/view_references")
     except IntegrityError:
         flash("A reference with that citation key already exists.")
-    except Exception as error:
+    except Exception as error:  # pylint: disable=broad-exception-caught
         flash(str(error))
 
     return redirect("/new_reference")
@@ -158,8 +162,8 @@ def edit_reference(reference_id):
                 return render_template("edit_reference.html", reference=reference), 400
             updated_reference["booktitle"] = booktitle
 
-        if (not updated_reference["type"] 
-            or not updated_reference["citation_key"] 
+        if (not updated_reference["type"]
+            or not updated_reference["citation_key"]
             or not updated_reference["title"]
         ):
             flash("Type, citation key, and title are required.")
