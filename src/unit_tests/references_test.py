@@ -232,6 +232,7 @@ class TestUpdateReference(unittest.TestCase):
             "citation_key": "martin2008",
             "author": "Robert C. Martin",
             "title": "Clean Code",
+            "note": None,
             "publishing_year": 2008,
         })
 

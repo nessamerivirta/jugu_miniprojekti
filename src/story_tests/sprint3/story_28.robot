@@ -10,11 +10,8 @@ User can filter references by author and none refs found
     Create Inproceeding  roboteditproceeding  Original Author  Original Proceedings Title  2020  Original Book Title
     Create Article  robotarticle  Test Author  Original Article Title  2026  Original Journal  Original Volume  Original Pages
 
-    # Get Text  body  *=  Number of references: 3
     Get Text  body  *=  3 items
     Get Text  body  *=  Robot Test Book
-
-    # (Un)Check Checkbox  [name="cbauthor"]
 
     Click  [name="btntoggle"]
     Check Checkbox  [name="cbauthor"]
@@ -31,11 +28,9 @@ User can filter references by author and two refs found
     Create Inproceeding  roboteditproceeding  Original Author  Original Proceedings Title  2020  Original Book Title
     Create Article  robotarticle  Test Author  Original Article Title  2026  Original Journal  Original Volume  Original Pages
 
-    # Get Text  body  *=  Number of references: 3
     Get Text  body  *=  3 items
     Get Text  body  *=  Robot Test Book
 
-    # (Un)Check Checkbox  [name="cbauthor"]
     Click  [name="btntoggle"]
 
     Check Checkbox  [name="cbauthor"]
@@ -53,12 +48,9 @@ User can filter references by title and one ref found
     Create Inproceeding  roboteditproceeding  Original Author  Original Proceedings Title  2020  Original Book Title
     Create Article  robotarticle  Test Author  Original Article Title  2026  Original Journal  Original Volume  Original Pages
 
-    # Get Text  body  *=  Number of references: 3
     Get Text  body  *=  3 items
     Get Text  body  *=  Robot Test Book
 
-    # (Un)Check Checkbox  [name="cbtitle"]
-    # Browser.Uncheck Checkbox  [name="cbtitle"]
     Click  [name="btntoggle"]
 
     Check Checkbox  [name="cbtitle"]
@@ -80,8 +72,6 @@ User can filter references by type book and one ref found
     Get Text  body  *=  3 items
     Get Text  body  *=  Robot Test Book
 
-    # (Un)Check Checkbox  [name="cbtype"]
-
     Click  [name="btntoggle"]
     Check Checkbox  [name="cbtype"]
 
@@ -99,8 +89,6 @@ User can filter references by type inproceeding and one ref found
 
     Get Text  body  *=  3 items
     Get Text  body  *=  Robot Test Book
-
-    # (Un)Check Checkbox  [name="cbtype"]
 
     Click  [name="btntoggle"]
     Check Checkbox  [name="cbtype"]
@@ -123,8 +111,6 @@ User can filter references by type article and two refs found
     Get Text  body  *=  6 items
     Get Text  body  *=  Robot Test Book
 
-    # (Un)Check Checkbox  [name="cbtype"]
-
     Click  [name="btntoggle"]
     Check Checkbox  [name="cbtype"]
 
@@ -146,8 +132,6 @@ User can filter references by year and two refs found
 
     Get Text  body  *=  6 items
     Get Text  body  *=  Robot Test Book
-
-    # (Un)Check Checkbox  [name="cbpub_year"]
 
     Click  [name="btntoggle"]
     Check Checkbox  [name="cbpub_year"]

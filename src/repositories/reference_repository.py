@@ -28,6 +28,7 @@ def get_references():
         SELECT references_table.id, references_table.type,
                references_table.citation_key, references_table.title,
                references_table.author, references_table.publishing_year,
+               references_table.note,
                books.publisher,
                articles.journal, articles.volume, articles.pages,
                inproceedings.booktitle
@@ -42,7 +43,7 @@ def get_references():
 def get_reference(reference_id):
     sql = text("""
         SELECT references_table.id, type, citation_key, title, author,
-               publishing_year, books.publisher,
+               publishing_year, note, books.publisher,
                articles.journal, articles.volume, articles.pages,
                inproceedings.booktitle
         FROM references_table
@@ -53,6 +54,19 @@ def get_reference(reference_id):
         """)
     return db.session.execute(sql, {"reference_id": reference_id}).fetchone()
 
+def save_reference_note(reference_id, note):
+    sql = text("""
+        UPDATE references_table
+        SET note = :note
+        WHERE id = :reference_id
+    """)
+    try:
+        db.session.execute(sql, {"reference_id": reference_id, "note": note})
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        raise
+
 def update_reference(reference_id, reference, publisher=None):
     sql = text("""
         UPDATE references_table
@@ -60,7 +74,8 @@ def update_reference(reference_id, reference, publisher=None):
             citation_key = :citation_key,
             author = :author,
             title = :title,
-            publishing_year = :publishing_year
+            publishing_year = :publishing_year,
+            note = :note
         WHERE id = :reference_id
     """)
     try:
@@ -70,7 +85,8 @@ def update_reference(reference_id, reference, publisher=None):
             "citation_key": reference["citation_key"],
             "author": reference["author"],
             "title": reference["title"],
-            "publishing_year": reference["publishing_year"]
+            "publishing_year": reference["publishing_year"],
+            "note": reference.get("note", None) 
         })
 
         if result.rowcount == 0:
@@ -130,12 +146,13 @@ def get_update_mainview(json_data):
     year_filter = json_data.get("publishing_year", {})
 
     sql = text("""
-        SELECT r.id, r.type,
-               r.citation_key, r.title,
-               r.author, r.publishing_year,
-               b.publisher,
-               a.journal, a.volume, a.pages,
-               i.booktitle
+        SELECT  r.id, r.type,
+                r.citation_key, r.title,
+                r.author, r.publishing_year,
+                r.note,
+                b.publisher,
+                a.journal, a.volume, a.pages,
+                i.booktitle
         FROM references_table as r
         LEFT JOIN books as b ON b.reference_id = r.id
         LEFT JOIN articles as a ON a.reference_id = r.id

@@ -4,7 +4,7 @@ from repositories.todo_repository import set_done
 from config import app, test_env
 from repositories.book_repository import create_book, get_books
 from repositories.reference_repository import (
-    create_reference, get_references, get_reference, update_reference, delete_reference, get_update_mainview
+    create_reference, get_references, get_reference, update_reference, delete_reference, get_update_mainview, save_reference_note
 )
 from sqlalchemy.exc import IntegrityError
 from repositories.article_repository import create_article, get_articles
@@ -71,6 +71,7 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             publishing_year,
             publisher
         )
@@ -87,6 +88,7 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             journal,
             publishing_year,
             volume,
@@ -105,6 +107,7 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             publishing_year,
             booktitle
         )
@@ -120,6 +123,12 @@ def reference_creation():
     except Exception as error:
         flash(str(error))
         return redirect("/new_reference")
+
+@app.route("/save_reference_note/<int:reference_id>", methods=["POST"])
+def save_note(reference_id):
+    note = request.form.get("txtnote", "").strip()
+    save_reference_note(reference_id, note)
+    return redirect("/view_references") 
 
 @app.route("/edit_reference/<int:reference_id>", methods=["GET", "POST"])
 def edit_reference(reference_id):
