@@ -1,6 +1,6 @@
-from config import db
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
+from config import db
 
 def create_reference(reference):
     sql = text("""
