@@ -2,9 +2,11 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import app as app_module
-from repositories.reference_repository import get_references, get_reference, create_reference, update_reference, delete_reference, get_update_mainview
 from sqlalchemy.exc import IntegrityError
+import app as app_module
+from repositories.reference_repository import (
+    get_references, get_reference, create_reference,
+    update_reference, delete_reference, get_update_mainview)
 
 
 class TestEditReference(unittest.TestCase):
@@ -33,7 +35,7 @@ class TestEditReference(unittest.TestCase):
     def test_submitting_edit_updates_reference(self):
         with (
             patch("app.get_reference", return_value=self.reference),
-            patch("app.update_reference", return_value=True) as update_reference,
+            patch("app.update_reference", return_value=True) as mock_update_reference,
         ):
             response = self.client.post(
                 "/edit_reference/5",
@@ -49,7 +51,7 @@ class TestEditReference(unittest.TestCase):
 
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.headers["Location"], "/view_references")
-        update_reference.assert_called_once_with(
+        mock_update_reference.assert_called_once_with(
             5,
             {
                 "type": "book",
@@ -180,10 +182,10 @@ class TestCreateReference(unittest.TestCase):
         mock_db.session.commit.assert_not_called()
 
     @patch("repositories.reference_repository.db")
-    def test_returns_none(self, mock_db):
+    def test_returns_none(self, mock_db): # pylint: disable=unused-argument
         self.assertIsNone(create_reference(self.reference))
 
-class TestUpdateReference(unittest.TestCase):
+class TestUpdateReference(unittest.TestCase):   # pylint: disable=too-many-public-methods
     def setUp(self):
         self.reference = {
             "type": "book",
