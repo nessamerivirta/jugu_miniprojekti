@@ -9,7 +9,7 @@ from bibtex_export import references_to_bibtex
 from repositories.book_repository import create_book, get_books
 from repositories.reference_repository import (
     get_references, get_reference,
-    update_reference, delete_reference, get_update_mainview
+    update_reference, delete_reference, get_update_mainview, save_reference_note
 )
 from repositories.article_repository import create_article, get_articles
 from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
@@ -71,6 +71,7 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             publishing_year,
             publisher
         )
@@ -87,6 +88,7 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             journal,
             publishing_year,
             volume,
@@ -105,6 +107,7 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             publishing_year,
             booktitle
         )
@@ -124,6 +127,12 @@ def reference_creation():
         flash(str(error))
 
     return redirect("/new_reference")
+
+@app.route("/save_reference_note/<int:reference_id>", methods=["POST"])
+def save_note(reference_id):
+    note = request.form.get("txtnote", "").strip()
+    save_reference_note(reference_id, note)
+    return redirect("/view_references") 
 
 @app.route("/edit_reference/<int:reference_id>", methods=["GET", "POST"])
 def edit_reference(reference_id):
