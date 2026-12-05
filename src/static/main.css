@@ -206,6 +206,7 @@ body {
 }
 
 .sticker-selection-option {
+    position: relative;
     box-sizing: border-box;
     flex: 0 0 auto;
     width: 92px;
@@ -242,6 +243,8 @@ body {
 
 .sticker-selection-option input {
     position: absolute;
+    top: 4px;
+    left: 4px;
     width: 1px;
     height: 1px;
     opacity: 0;

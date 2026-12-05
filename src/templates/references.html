@@ -151,6 +151,10 @@ References
     updateReferenceCount();
 
     document.querySelectorAll(".reference-sticker-button").forEach((button) => {
+      button.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+      });
+
       button.addEventListener("click", () => {
         button.classList.remove("is-sparkling");
         void button.offsetWidth;
@@ -158,7 +162,7 @@ References
       });
 
       button.addEventListener("animationend", (event) => {
-        if (event.target.classList.contains("reference-sticker-sparkles")) {
+        if (event.target.matches(".reference-sticker-sparkles i:last-child")) {
           button.classList.remove("is-sparkling");
         }
       });
