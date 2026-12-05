@@ -1,7 +1,7 @@
 from flask import redirect, render_template, request, jsonify, flash, Response
-from db_helper import reset_db
+from db_helper import migrate_sticker_column, reset_db
 from repositories.todo_repository import set_done
-from config import app, test_env
+from config import app, db, test_env
 from repositories.book_repository import create_book, get_books
 from repositories.reference_repository import (
     create_reference, get_references, get_reference, update_reference, delete_reference, get_update_mainview
@@ -14,6 +14,9 @@ from entities.article import Article
 from bibtex_export import references_to_bibtex
 from entities.inproceeding import Inproceeding
 from pathlib import Path
+
+with app.app_context():
+    migrate_sticker_column(db.engine)
 
 @app.route("/")
 def index():

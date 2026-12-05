@@ -1,6 +1,21 @@
-from config import db, app
-from sqlalchemy import text
 import os
+
+from sqlalchemy import inspect, text
+
+from config import app, db
+
+
+def migrate_sticker_column(engine):
+    inspector = inspect(engine)
+    if not inspector.has_table("references_table"):
+        return
+
+    columns = {column["name"] for column in inspector.get_columns("references_table")}
+    if "sticker" in columns:
+        return
+
+    with engine.begin() as connection:
+        connection.execute(text("ALTER TABLE references_table ADD COLUMN sticker TEXT"))
 
 def reset_db():
   print(f"Clearing database tables")
