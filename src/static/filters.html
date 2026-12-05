@@ -1,7 +1,10 @@
 <div id="filterdiv">
     <div class="filter-option">
-        <label for="seltype">Type</label>
-        <select id="seltype" name="seltype">
+        <div class="filter-option-heading">
+            <input type="checkbox" id="cbtype" name="cbtype" aria-label="Enable type filter"/>
+            <label for="seltype">Type</label>
+        </div>
+        <select id="seltype" name="seltype" aria-label="Type">
             <option value="" selected>All</option>
             <option value="book">Books</option>
             <option value="article">Articles</option>
@@ -9,15 +12,24 @@
         </select>
     </div>
     <div class="filter-option">
-        <label for="txtauthor">Author</label>
+        <div class="filter-option-heading">
+            <input type="checkbox" id="cbauthor" name="cbauthor" aria-label="Enable author filter"/>
+            <label for="txtauthor">Author</label>
+        </div>
         <input type="text" id="txtauthor" name="txtauthor"/>
     </div>
     <div class="filter-option">
-        <label for="txtpub_year">Publication year</label>
+        <div class="filter-option-heading">
+            <input type="checkbox" id="cbpub_year" name="cbpub_year" aria-label="Enable publication year filter"/>
+            <label for="txtpub_year">Publication year</label>
+        </div>
         <input type="text" id="txtpub_year" name="txtpub_year"/>
     </div>
     <div class="filter-option">
-        <label for="txttitle">Title</label>
+        <div class="filter-option-heading">
+            <input type="checkbox" id="cbtitle" name="cbtitle" aria-label="Enable title filter"/>
+            <label for="txttitle">Title</label>
+        </div>
         <input type="text" id="txttitle" name="txttitle"/>
     </div>
 </div>

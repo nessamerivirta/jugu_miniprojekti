@@ -23,6 +23,7 @@ User can export filtered references
     Create Article  Article2026  Smith  Test Article  2026  Journal  2  10--20
 
     Click  id=btntoggle
+    Check Checkbox  [name="cbtype"]
     Select Options By  id=seltype  value  book
     Click  id=btnupdate
     Get Text  id=reference-count  ==  1 item
