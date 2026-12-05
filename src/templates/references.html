@@ -74,9 +74,15 @@ References
         </div>
 
         {% if reference.sticker %}
-          <img src="{{ url_for('static', filename=reference.sticker) }}"
-               class="reference-sticker"
-               alt="{{ reference.sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }}">
+          <button type="button" class="reference-sticker-button"
+                  aria-label="Sparkle {{ reference.sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }} sticker">
+            <img src="{{ url_for('static', filename=reference.sticker) }}"
+                 class="reference-sticker"
+                 alt="">
+            <span class="reference-sticker-sparkles" aria-hidden="true">
+              <i>✦</i><i>✧</i><i>✦</i><i>✧</i>
+            </span>
+          </button>
         {% endif %}
 
           <h2>{{ reference.title }}</h2>
@@ -143,6 +149,20 @@ References
     searchInput.addEventListener("input", updateReferenceCount);
     document.addEventListener("referencesupdated", updateReferenceCount);
     updateReferenceCount();
+
+    document.querySelectorAll(".reference-sticker-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.classList.remove("is-sparkling");
+        void button.offsetWidth;
+        button.classList.add("is-sparkling");
+      });
+
+      button.addEventListener("animationend", (event) => {
+        if (event.target.classList.contains("reference-sticker-sparkles")) {
+          button.classList.remove("is-sparkling");
+        }
+      });
+    });
   </script>
 
 {% endblock %}

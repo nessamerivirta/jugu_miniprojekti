@@ -49,6 +49,7 @@ body {
 
 .page {
     --page-padding: 30px;
+    position: relative;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -126,6 +127,84 @@ body {
     overflow-x: auto;
 }
 
+.new-reference-sticker-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sticker-picker-panel {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 28px);
+    z-index: 5;
+    box-sizing: border-box;
+    width: 390px;
+    padding: 16px;
+    border: 2px solid var(--dark_teal);
+    border-radius: 12px;
+    background: var(--cream);
+    box-shadow: 4px 8px 0 var(--orange), 8px 14px 0 var(--dark_teal);
+    transform: translateY(-50%);
+}
+
+.sticker-picker-panel[hidden] {
+    display: none;
+}
+
+.sticker-picker-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.sticker-picker-header h2 {
+    margin: 0;
+}
+
+.sticker-picker-header button {
+    border: 0;
+    background: transparent;
+    color: var(--dark_teal);
+    font: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.sticker-picker-grid {
+    display: grid;
+    padding: 8px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 82px;
+    gap: 8px;
+    max-height: 300px;
+    margin-bottom: 12px;
+    overflow-y: auto;
+}
+
+.sticker-picker-grid .sticker-selection-option {
+    width: 82px;
+    height: 82px;
+    max-width: 100%;
+    padding: 3px;
+}
+
+.sticker-picker-grid .sticker-selection-item {
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 1100px) {
+    .sticker-picker-panel {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: min(390px, 90vw);
+        transform: translate(-50%, -50%);
+    }
+}
+
 .sticker-selection-option {
     box-sizing: border-box;
     flex: 0 0 auto;
@@ -184,19 +263,101 @@ body {
     background: transparent;
 }
 
-.reference-sticker {
+.reference-sticker-button {
     position: absolute;
     bottom: 1px;
     right: 1px;
     width: 80px;
     height: 80px;
-    object-fit: contain;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
+}
+
+.reference-sticker {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     background: transparent;
 }
 
 .reference-sticker:hover {
     transform: scale(1.5);
+}
+
+.reference-sticker-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.reference-sticker-sparkles i {
+    position: absolute;
+    color: var(--orange);
+    font-size: 20px;
+    font-style: normal;
+    opacity: 0;
+    text-shadow: 0 0 5px var(--white);
+}
+
+.reference-sticker-sparkles i:nth-child(1) {
+    top: 0;
+    left: 10%;
+}
+
+.reference-sticker-sparkles i:nth-child(2) {
+    top: 10%;
+    right: 0;
+}
+
+.reference-sticker-sparkles i:nth-child(3) {
+    right: 8%;
+    bottom: 0;
+}
+
+.reference-sticker-sparkles i:nth-child(4) {
+    bottom: 12%;
+    left: 0;
+}
+
+.reference-sticker-button.is-sparkling .reference-sticker-sparkles i {
+    animation: sticker-sparkle 650ms ease-out both;
+}
+
+.reference-sticker-button.is-sparkling .reference-sticker-sparkles i:nth-child(2) {
+    animation-delay: 70ms;
+}
+
+.reference-sticker-button.is-sparkling .reference-sticker-sparkles i:nth-child(3) {
+    animation-delay: 140ms;
+}
+
+.reference-sticker-button.is-sparkling .reference-sticker-sparkles i:nth-child(4) {
+    animation-delay: 210ms;
+}
+
+@keyframes sticker-sparkle {
+    0% {
+        opacity: 0;
+        transform: scale(0.2) rotate(-25deg);
+    }
+    35% {
+        opacity: 1;
+        transform: scale(1.3) rotate(15deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0.4) rotate(45deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reference-sticker-button.is-sparkling .reference-sticker-sparkles i {
+        animation: none;
+    }
 }
 
 .reference-search {

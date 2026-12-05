@@ -22,7 +22,7 @@ Add a new reference
   {% endif %}
 {% endwith %}
 
-<form class="new-reference-form" action="/create_reference" method="post">
+<form id="new-reference-form" class="new-reference-form" action="/create_reference" method="post">
   <div class="new-reference-row">
     <label for="type">Type:</label>
     <select id="type" name="type" required>
@@ -77,17 +77,12 @@ Add a new reference
     <input type="text" id="booktitle" name="booktitle">
   </div>
 
-  <div class="new-reference-row">
-    <div class ="sticker-selection">
-      {% for sticker in stickers %}
-        <label class="sticker-selection-option">
-          <input type="radio" name="sticker" value="{{ sticker }}">
-          <img src="{{ url_for('static', filename=sticker) }}"
-              class="sticker-selection-item"
-              alt="{{ sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }}">
-        </label>
-      {% endfor %}
-    </div>
+  <div class="new-reference-sticker-control">
+    <button id="open-sticker-picker" class="reference-white-button-small"
+            type="button" aria-expanded="false" aria-controls="sticker-picker">
+      Add sticker
+    </button>
+    <span id="sticker-selection-status" aria-live="polite">No sticker selected</span>
   </div>
 
   <div class="new-reference-actions">
@@ -95,6 +90,28 @@ Add a new reference
     <a class="reference-white-button-small" href="/view_references">Cancel</a>
   </div>
 </form>
+
+{% endblock %}
+
+{% block page_panel %}
+<aside id="sticker-picker" class="sticker-picker-panel" aria-label="Choose a sticker" hidden>
+  <div class="sticker-picker-header">
+    <h2>Choose a sticker</h2>
+    <button id="close-sticker-picker" type="button" aria-label="Close sticker picker">&times;</button>
+  </div>
+  <div class="sticker-picker-grid">
+    {% for sticker in stickers %}
+      <label class="sticker-selection-option">
+        <input type="radio" name="sticker" value="{{ sticker }}" form="new-reference-form">
+        <img src="{{ url_for('static', filename=sticker) }}"
+            class="sticker-selection-item"
+            alt="{{ sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }}">
+      </label>
+    {% endfor %}
+  </div>
+  <button id="clear-sticker-selection" class="reference-white-button-small"
+          type="button">Clear selection</button>
+</aside>
 
 <script>
   const requiredByType = {
@@ -105,6 +122,43 @@ Add a new reference
   const conditionalFields = ["publisher", "journal", "volume", "pages", "booktitle"];
   const typeSelect = document.getElementById("type");
   const stickerRadios = document.querySelectorAll('input[name="sticker"]');
+  const stickerPicker = document.getElementById("sticker-picker");
+  const stickerPickerButton = document.getElementById("open-sticker-picker");
+  const stickerStatus = document.getElementById("sticker-selection-status");
+
+  function updateStickerSelection() {
+    const selectedSticker = document.querySelector('input[name="sticker"]:checked');
+    stickerStatus.textContent = selectedSticker
+      ? selectedSticker.value.split("/").pop().replace(/\.[^.]+$/, "")
+      : "No sticker selected";
+    stickerPickerButton.textContent = selectedSticker ? "Change sticker" : "Add sticker";
+  }
+
+  function setStickerPickerOpen(isOpen) {
+    stickerPicker.hidden = !isOpen;
+    stickerPickerButton.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      stickerPicker.querySelector("input[name='sticker']")?.focus();
+    } else {
+      stickerPickerButton.focus();
+    }
+  }
+
+  stickerPickerButton.addEventListener("click", function () {
+    setStickerPickerOpen(stickerPicker.hidden);
+  });
+
+  document.getElementById("close-sticker-picker").addEventListener("click", function () {
+    setStickerPickerOpen(false);
+  });
+
+  document.getElementById("clear-sticker-selection").addEventListener("click", function () {
+    stickerRadios.forEach(function (radio) {
+      radio.checked = false;
+    });
+    updateStickerSelection();
+    setStickerPickerOpen(false);
+  });
 
   function updateFields() {
     const applicable = requiredByType[typeSelect.value] || [];
@@ -138,15 +192,23 @@ Add a new reference
         radio.checked = false;
         wasChecked = false;
       }
+      updateStickerSelection();
     });
 
     radio.addEventListener("keydown", function (event) {
       if (event.code === "Space" && radio.checked) {
         event.preventDefault();
         radio.checked = false;
+        updateStickerSelection();
       }
     });
   });
-</script>
 
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !stickerPicker.hidden) {
+      setStickerPickerOpen(false);
+    }
+  });
+  updateStickerSelection();
+</script>
 {% endblock %}

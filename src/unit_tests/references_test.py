@@ -28,7 +28,8 @@ class TestEditReference(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'value="existing-key"', response.data)
         self.assertIn(b'value="stickers/banana.png"', response.data)
-        self.assertIn(b'value="stickers/banana.png"\n          checked', response.data)
+        sticker_input = response.data.split(b'value="stickers/banana.png"', 1)[1]
+        self.assertIn(b"checked", sticker_input.split(b">", 1)[0])
         self.assertIn(b'value="Existing Author"', response.data)
         self.assertIn(b'value="Existing Title"', response.data)
         self.assertIn(b'value="Existing Publisher"', response.data)
