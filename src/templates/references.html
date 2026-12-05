@@ -62,15 +62,19 @@ References
     {% if references %}
       <div class="reference-list">
         {% for reference in references %}
+        
         <article
-          class="reference-card"
-          data-reference-card
-          data-reference-id="{{ reference.id }}"
-          data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
+        class="reference-card"
+        data-reference-card
+        data-reference-id="{{ reference.id }}"
+        data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
         >
-          <div class="ref-type">
-            {{ reference.type}}
-          </div>
+        <div class="ref-type">
+          {{ reference.type}}
+        </div>
+        <img src="{{ url_for('static', filename='stickers/banana.png') }}"
+             class="reference-sticker"
+             alt="Yellow banana">
           <h2>{{ reference.title }}</h2>
           <p>AUTHOR: {{ reference.author }}</p>
           <div class="cit-key">

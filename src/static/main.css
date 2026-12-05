@@ -114,6 +114,16 @@ body {
     gap: 4px;
 }
 
+.reference-sticker {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    cursor: pointer;
+}
+
 .reference-search {
     box-sizing: border-box;
     flex: 1;
@@ -273,6 +283,7 @@ body {
 }
 
 .reference-card {
+    position: relative;
     padding: 16px;
     border: 1px solid var(--dark_teal);
     border-radius: 12px;
