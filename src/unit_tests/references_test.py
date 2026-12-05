@@ -498,7 +498,10 @@ class TestGetUpdateMainview(unittest.TestCase):
 
     @patch("repositories.reference_repository.db")
     def test_text_filters_are_wrapped_in_wildcards(self, mock_db):
-        get_update_mainview({"author": {'enabled': False, 'value': 'Martin'}, "title": {'enabled': False, 'value': "Clean"}})
+        get_update_mainview(
+            {"author": {'enabled': False, 'value': 'Martin'},
+            "title": {'enabled': False, 'value': "Clean"}}
+        )
 
         parameters = self.get_parameters(mock_db)
         self.assertEqual(parameters["author"], "%Martin%")
@@ -506,7 +509,10 @@ class TestGetUpdateMainview(unittest.TestCase):
 
     @patch("repositories.reference_repository.db")
     def test_type_and_year_are_not_wrapped_in_wildcards(self, mock_db):
-        get_update_mainview({"type": {'enabled': False, 'value': 'book'}, "publishing_year": {'enabled': False, 'value': "2008"}})
+        get_update_mainview(
+            {"type": {'enabled': False, 'value': 'book'},
+            "publishing_year": {'enabled': False, 'value': "2008"}}
+        )
 
         parameters = self.get_parameters(mock_db)
         self.assertEqual(parameters["type"], "book")
@@ -514,7 +520,10 @@ class TestGetUpdateMainview(unittest.TestCase):
 
     @patch("repositories.reference_repository.db")
     def test_whitespace_is_stripped(self, mock_db):
-        get_update_mainview({"author": {'enabled': False, 'value': "  Martin  "}, "type": {'enabled': False, 'value': " book "}})
+        get_update_mainview(
+            {"author": {'enabled': False, 'value': "  Martin  "},
+            "type": {'enabled': False, 'value': " book "}}
+        )
 
         parameters = self.get_parameters(mock_db)
         self.assertEqual(parameters["author"], "%Martin%")

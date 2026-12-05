@@ -132,7 +132,7 @@ def reference_creation():
 def save_note(reference_id):
     note = request.form.get("txtnote", "").strip()
     save_reference_note(reference_id, note)
-    return redirect("/view_references") 
+    return redirect("/view_references")
 
 @app.route("/edit_reference/<int:reference_id>", methods=["GET", "POST"])
 def edit_reference(reference_id):
