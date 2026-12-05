@@ -17,6 +17,7 @@ class TestEditReference(unittest.TestCase):
             author="Existing Author",
             title="Existing Title",
             publishing_year=2020,
+            sticker="stickers/banana.png",
             publisher="Existing Publisher",
         )
 
@@ -26,6 +27,8 @@ class TestEditReference(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'value="existing-key"', response.data)
+        self.assertIn(b'value="stickers/banana.png"', response.data)
+        self.assertIn(b'value="stickers/banana.png"\n          checked', response.data)
         self.assertIn(b'value="Existing Author"', response.data)
         self.assertIn(b'value="Existing Title"', response.data)
         self.assertIn(b'value="Existing Publisher"', response.data)
@@ -43,6 +46,7 @@ class TestEditReference(unittest.TestCase):
                     "author": "Updated Author",
                     "title": "Updated Title",
                     "publishing_year": "2024",
+                    "sticker": "stickers/coffee.png",
                     "publisher": "Updated Publisher",
                 },
             )
@@ -57,6 +61,7 @@ class TestEditReference(unittest.TestCase):
                 "author": "Updated Author",
                 "title": "Updated Title",
                 "publishing_year": 2024,
+                "sticker": "stickers/coffee.png",
             },
             "Updated Publisher",
         )
@@ -70,6 +75,7 @@ class TestGetReferences(unittest.TestCase):
             title="Clean Code",
             author="Robert C. Martin",
             publishing_year=2008,
+            sticker=None,
             publisher="Prentice Hall",
         )
 
@@ -129,6 +135,7 @@ class TestCreateReference(unittest.TestCase):
             title="Clean Code",
             author="Robert C. Martin",
             publishing_year=2008,
+            sticker=None,
         )
 
     @patch("repositories.reference_repository.db")
@@ -148,6 +155,7 @@ class TestCreateReference(unittest.TestCase):
             "author": "Robert C. Martin",
             "title": "Clean Code",
             "publishing_year": 2008,
+            "sticker": None,
         })
 
     @patch("repositories.reference_repository.db")
@@ -233,6 +241,7 @@ class TestUpdateReference(unittest.TestCase):
             "author": "Robert C. Martin",
             "title": "Clean Code",
             "publishing_year": 2008,
+            "sticker": None,
         })
 
     @patch("repositories.reference_repository.db")
@@ -487,6 +496,7 @@ class TestGetUpdateMainview(unittest.TestCase):
             "author": "",
             "title": "",
             "publishing_year": "",
+            "sticker": "",
         })
 
     @patch("repositories.reference_repository.db")

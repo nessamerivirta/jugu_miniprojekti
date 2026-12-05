@@ -79,6 +79,18 @@ Edit Reference
     </div>
   {% endif %}
 
+  <div class="sticker-selection">
+    {% for sticker in stickers %}
+      <label class="sticker-selection-option">
+        <input type="radio" name="sticker" value="{{ sticker }}"
+          {% if request.form.get('sticker', reference.sticker or '') == sticker %}checked{% endif %}>
+        <img src="{{ url_for('static', filename=sticker) }}"
+            class="sticker-selection-item"
+            alt="{{ sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }}">
+      </label>
+    {% endfor %}
+  </div>
+
     <div class="reference-toolbar">
       <button type="submit" class="reference-white-button-small">
       Save changes
@@ -86,4 +98,29 @@ Edit Reference
       <a class="reference-white-button-small" href="/view_references">Cancel</a>
     </div>
   </form>
+
+<script>
+  document.querySelectorAll('input[name="sticker"]').forEach(function (radio) {
+    let wasChecked = false;
+    const option = radio.closest(".sticker-selection-option");
+
+    option.addEventListener("pointerdown", function () {
+      wasChecked = radio.checked;
+    });
+
+    radio.addEventListener("click", function () {
+      if (wasChecked) {
+        radio.checked = false;
+        wasChecked = false;
+      }
+    });
+
+    radio.addEventListener("keydown", function (event) {
+      if (event.code === "Space" && radio.checked) {
+        event.preventDefault();
+        radio.checked = false;
+      }
+    });
+  });
+</script>
 {% endblock %}

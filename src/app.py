@@ -42,13 +42,16 @@ def view_inproceedings():
 
 @app.route("/new_reference")
 def new_reference():
+    stickers = get_stickers()
+    return render_template("new_reference.html", stickers=stickers)
+
+def get_stickers():
     sticker_directory = Path(app.static_folder) / "stickers"
-    stickers = [
+    return [
         f"stickers/{sticker.name}"
         for sticker in sorted(sticker_directory.iterdir())
         if sticker.is_file() and sticker.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp"}
     ]
-    return render_template("new_reference.html", stickers=stickers)
 
 @app.route("/create_reference", methods=["POST"])
 def reference_creation():
@@ -62,6 +65,11 @@ def reference_creation():
     volume = request.form.get("volume")
     pages = request.form.get("pages")
     booktitle = request.form.get("booktitle")
+    sticker = request.form.get("sticker")
+
+    if sticker and sticker not in get_stickers():
+        flash("Choose a valid sticker.")
+        return redirect("/new_reference")
 
     if not citation_key or not author or not title or not publishing_year:
         print("Validation failed!")
@@ -119,6 +127,7 @@ def reference_creation():
         create_reference_for_type = create_inproceeding
 
     try:
+        reference.sticker = sticker
         create_reference_for_type(reference)
         return redirect("/view_references")
     except IntegrityError:
@@ -133,6 +142,7 @@ def edit_reference(reference_id):
     reference = get_reference(reference_id)
     if reference is None:
         return "Reference not found", 404
+    stickers = get_stickers()
     if request.method == "POST":
         updated_reference = {
             "type": request.form.get("type", "").strip(),
@@ -140,6 +150,13 @@ def edit_reference(reference_id):
             "author": request.form.get("author", "").strip() or None,
             "title": request.form.get("title", "").strip(),
         }
+        sticker = request.form.get("sticker") or None
+        if sticker and sticker not in stickers:
+            flash("Choose a valid sticker.")
+            return render_template(
+                "edit_reference.html", reference=reference, stickers=stickers
+            ), 400
+        updated_reference["sticker"] = sticker
         publishing_year = request.form.get("publishing_year", "").strip()
         publisher = request.form.get("publisher", "").strip()
 
@@ -149,7 +166,9 @@ def edit_reference(reference_id):
             pages = request.form.get("pages", "").strip()
             if not journal or not volume or not pages:
                 flash("Journal, volume, and pages are required.")
-                return render_template("edit_reference.html", reference=reference), 400
+                return render_template(
+                    "edit_reference.html", reference=reference, stickers=stickers
+                ), 400
             updated_reference.update({
                 "journal": journal,
                 "volume": volume,
@@ -160,22 +179,30 @@ def edit_reference(reference_id):
             booktitle = request.form.get("booktitle", "").strip()
             if not booktitle:
                 flash("Book title is required.")
-                return render_template("edit_reference.html", reference=reference), 400
+                return render_template(
+                    "edit_reference.html", reference=reference, stickers=stickers
+                ), 400
             updated_reference["booktitle"] = booktitle
 
         if not updated_reference["type"] or not updated_reference["citation_key"] or not updated_reference["title"]:
             flash("Type, citation key, and title are required.")
-            return render_template("edit_reference.html", reference=reference), 400
+            return render_template(
+                "edit_reference.html", reference=reference, stickers=stickers
+            ), 400
 
         try:
             updated_reference["publishing_year"] = int(publishing_year) if publishing_year else None
         except ValueError:
             flash("Publishing year must be a number.")
-            return render_template("edit_reference.html", reference=reference), 400
+            return render_template(
+                "edit_reference.html", reference=reference, stickers=stickers
+            ), 400
 
         if reference.publisher is not None and not publisher:
             flash("Publisher is required.")
-            return render_template("edit_reference.html", reference=reference), 400
+            return render_template(
+                "edit_reference.html", reference=reference, stickers=stickers
+            ), 400
 
         try:
             if not update_reference(
@@ -186,11 +213,15 @@ def edit_reference(reference_id):
                 return "Reference not found", 404
         except IntegrityError:
             flash("A reference with that citation key already exists.")
-            return render_template("edit_reference.html", reference=reference), 409
+            return render_template(
+                "edit_reference.html", reference=reference, stickers=stickers
+            ), 409
 
         return redirect("/view_references")
 
-    return render_template("edit_reference.html", reference=reference)
+    return render_template(
+        "edit_reference.html", reference=reference, stickers=stickers
+    )
     
 @app.route("/delete_reference/<int:reference_id>", methods=["POST"])
 def delete_reference_route(reference_id):

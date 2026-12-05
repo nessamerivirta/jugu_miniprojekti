@@ -168,6 +168,13 @@ body {
     opacity: 0;
 }
 
+.reference-edit-form .sticker-selection-option input {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+}
+
 .sticker-selection-item {
     position: static;
     display: block;

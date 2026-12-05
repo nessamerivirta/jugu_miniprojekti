@@ -6,7 +6,8 @@ CREATE TABLE references_table (
   citation_key TEXT NOT NULL UNIQUE,
   title TEXT NOT NULL,
   author TEXT,
-  publishing_year INTEGER
+  publishing_year INTEGER,
+  sticker TEXT
 );
 
 CREATE TABLE books (

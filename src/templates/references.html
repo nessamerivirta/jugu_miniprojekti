@@ -73,9 +73,11 @@ References
           {{ reference.type}}
         </div>
 
-        <img src="{{ url_for('static', filename='stickers/banana.png') }}"
-             class="reference-sticker"
-             alt="Yellow banana">
+        {% if reference.sticker %}
+          <img src="{{ url_for('static', filename=reference.sticker) }}"
+               class="reference-sticker"
+               alt="{{ reference.sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }}">
+        {% endif %}
 
           <h2>{{ reference.title }}</h2>
           <p>AUTHOR: {{ reference.author }}</p>

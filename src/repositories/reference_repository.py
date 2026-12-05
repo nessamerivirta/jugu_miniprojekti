@@ -5,9 +5,9 @@ from sqlalchemy.exc import IntegrityError
 def create_reference(reference):
     sql = text("""
             INSERT INTO references_table
-            (type, citation_key, author, title, publishing_year)
+            (type, citation_key, author, title, publishing_year, sticker)
             VALUES
-            (:type, :citation_key, :author, :title, :publishing_year)
+            (:type, :citation_key, :author, :title, :publishing_year, :sticker)
         """)
 
     try:
@@ -16,7 +16,8 @@ def create_reference(reference):
                 "citation_key": reference.citation_key,
                 "author": reference.author,
                 "title": reference.title,
-                "publishing_year": reference.publishing_year
+                "publishing_year": reference.publishing_year,
+                "sticker": getattr(reference, "sticker", None)
             })
         db.session.commit()
     except IntegrityError:
@@ -28,6 +29,7 @@ def get_references():
         SELECT references_table.id, references_table.type,
                references_table.citation_key, references_table.title,
                references_table.author, references_table.publishing_year,
+               references_table.sticker,
                books.publisher,
                articles.journal, articles.volume, articles.pages,
                inproceedings.booktitle
@@ -42,7 +44,7 @@ def get_references():
 def get_reference(reference_id):
     sql = text("""
         SELECT references_table.id, type, citation_key, title, author,
-               publishing_year, books.publisher,
+               publishing_year, sticker, books.publisher,
                articles.journal, articles.volume, articles.pages,
                inproceedings.booktitle
         FROM references_table
@@ -60,7 +62,8 @@ def update_reference(reference_id, reference, publisher=None):
             citation_key = :citation_key,
             author = :author,
             title = :title,
-            publishing_year = :publishing_year
+            publishing_year = :publishing_year,
+            sticker = :sticker
         WHERE id = :reference_id
     """)
     try:
@@ -70,7 +73,8 @@ def update_reference(reference_id, reference, publisher=None):
             "citation_key": reference["citation_key"],
             "author": reference["author"],
             "title": reference["title"],
-            "publishing_year": reference["publishing_year"]
+            "publishing_year": reference["publishing_year"],
+            "sticker": reference.get("sticker")
         })
 
         if result.rowcount == 0:
@@ -133,6 +137,7 @@ def get_update_mainview(json_data):
         SELECT r.id, r.type,
                r.citation_key, r.title,
                r.author, r.publishing_year,
+               r.sticker,
                b.publisher,
                a.journal, a.volume, a.pages,
                i.booktitle
@@ -144,7 +149,8 @@ def get_update_mainview(json_data):
             (:type = '' OR r.type = :type) AND
             (:author = '' OR r.author LIKE :author) AND
             (:title = '' OR r.title LIKE :title) AND
-            (:publishing_year = '' OR r.publishing_year = :publishing_year)
+            (:publishing_year = '' OR r.publishing_year = :publishing_year) AND
+            (:sticker = '' OR r.sticker LIKE :sticker)
         ORDER BY r.author, r.publishing_year
         """)
 
@@ -152,5 +158,6 @@ def get_update_mainview(json_data):
         "type": type_filter,
         "author": f"%{author_filter}%" if author_filter else "",
         "title": f"%{title_filter}%" if title_filter else "",
-        "publishing_year": year_filter
+        "publishing_year": year_filter,
+        "sticker": json_data.get("sticker", "").strip()
     }).fetchall()
