@@ -77,6 +77,19 @@ Add a new reference
     <input type="text" id="booktitle" name="booktitle">
   </div>
 
+  <div class="new-reference-row">
+    <div class ="sticker-selection">
+      {% for sticker in stickers %}
+        <label class="sticker-selection-option">
+          <input type="radio" name="sticker" value="{{ sticker }}">
+          <img src="{{ url_for('static', filename=sticker) }}"
+              class="sticker-selection-item"
+              alt="{{ sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }}">
+        </label>
+      {% endfor %}
+    </div>
+  </div>
+
   <div class="new-reference-actions">
     <button type="submit" class="reference-white-button-small">Create</button>
     <a class="reference-white-button-small" href="/view_references">Cancel</a>
@@ -91,6 +104,7 @@ Add a new reference
   };
   const conditionalFields = ["publisher", "journal", "volume", "pages", "booktitle"];
   const typeSelect = document.getElementById("type");
+  const stickerRadios = document.querySelectorAll('input[name="sticker"]');
 
   function updateFields() {
     const applicable = requiredByType[typeSelect.value] || [];
@@ -110,6 +124,29 @@ Add a new reference
 
   typeSelect.addEventListener("change", updateFields);
   updateFields();
+
+  stickerRadios.forEach(function (radio) {
+    let wasChecked = false;
+    const option = radio.closest(".sticker-selection-option");
+
+    option.addEventListener("pointerdown", function () {
+      wasChecked = radio.checked;
+    });
+
+    radio.addEventListener("click", function () {
+      if (wasChecked) {
+        radio.checked = false;
+        wasChecked = false;
+      }
+    });
+
+    radio.addEventListener("keydown", function (event) {
+      if (event.code === "Space" && radio.checked) {
+        event.preventDefault();
+        radio.checked = false;
+      }
+    });
+  });
 </script>
 
 {% endblock %}

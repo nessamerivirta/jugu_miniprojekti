@@ -114,6 +114,69 @@ body {
     gap: 4px;
 }
 
+.sticker-selection {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    padding: 12px 8px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    width: 100%;
+    grid-column: 1 / -1;
+    overflow-x: auto;
+}
+
+.sticker-selection-option {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 92px;
+    height: 92px;
+    padding: 4px;
+    border: 2px solid color-mix(in srgb, var(--dark_teal) 70%, transparent);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sticker-selection-option:has(input:checked) {
+    border-color: var(--teal);
+    animation: sticker-picked 350ms ease-out;
+}
+
+@keyframes sticker-picked {
+    0% {
+        transform: scale(1);
+    }
+    55% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticker-selection-option:has(input:checked) {
+        animation: none;
+    }
+}
+
+.sticker-selection-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.sticker-selection-item {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+}
+
 .reference-sticker {
     position: absolute;
     bottom: 1px;

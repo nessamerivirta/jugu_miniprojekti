@@ -13,6 +13,7 @@ from entities.book import Book
 from entities.article import Article
 from bibtex_export import references_to_bibtex
 from entities.inproceeding import Inproceeding
+from pathlib import Path
 
 @app.route("/")
 def index():
@@ -41,7 +42,13 @@ def view_inproceedings():
 
 @app.route("/new_reference")
 def new_reference():
-    return render_template("new_reference.html")
+    sticker_directory = Path(app.static_folder) / "stickers"
+    stickers = [
+        f"stickers/{sticker.name}"
+        for sticker in sorted(sticker_directory.iterdir())
+        if sticker.is_file() and sticker.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+    ]
+    return render_template("new_reference.html", stickers=stickers)
 
 @app.route("/create_reference", methods=["POST"])
 def reference_creation():
