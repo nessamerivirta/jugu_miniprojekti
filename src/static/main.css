@@ -122,6 +122,11 @@ body {
     height: 80px;
     object-fit: contain;
     cursor: pointer;
+    background: transparent;
+}
+
+.reference-sticker:hover {
+    transform: scale(1.5);
 }
 
 .reference-search {
