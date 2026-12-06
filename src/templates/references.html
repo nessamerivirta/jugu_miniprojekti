@@ -69,10 +69,6 @@ References
           data-reference-id="{{ reference.id }}"
           data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.note }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
         >
-        <div class="ref-type">
-          {{ reference.type}}
-        </div>
-
         {% if reference.sticker %}
           <button type="button" class="reference-sticker-button"
                   aria-label="Sparkle {{ reference.sticker.rsplit('/', 1)[1].rsplit('.', 1)[0] }} sticker">
@@ -85,28 +81,17 @@ References
           </button>
         {% endif %}
 
+        <div class="reference-main">
+          <div class="ref-type">
+            {{ reference.type}}
+          </div>
+
           <h2>{{ reference.title }}</h2>
 
-          <div class="ref-flex-row">
-            <div class="ref-flex-col">
-              <p>AUTHOR: {{ reference.author }}</p>
-              <div class="cit-key">
+          <div class="ref-flex-col">
+            <p>AUTHOR: {{ reference.author }}</p>
+            <div class="cit-key">
               {{ reference.citation_key }}
-              </div>
-            </div>
-
-            <div class="ref-note">
-              <div class="ref-flex-col">
-                <p>Note:</p>
-
-                <form action="/save_reference_note/{{ reference.id }}" method="POST">
-                  <div class="ref-flex-col">
-                    <textarea name="txtnote" id="txtnote">{{ reference.note }}</textarea>
-                    <button id="btnnote" name="btnnote" type="submit" class="reference-white-button-small">Save notes</button>
-                  </div>
-                </form>
-
-              </div>
             </div>
           </div>
 
@@ -134,6 +119,17 @@ References
               <button type="submit" class="reference-white-button-small">Delete</button>
             </form>
           </div>
+        </div>
+
+        <div class="ref-note">
+          <p>Note:</p>
+          <form action="/save_reference_note/{{ reference.id }}" method="POST">
+            <div class="ref-flex-col">
+              <textarea name="txtnote" id="txtnote">{{ reference.note }}</textarea>
+              <button id="btnnote" name="btnnote" type="submit" class="reference-white-button-small">Save notes</button>
+            </div>
+          </form>
+        </div>
         </article>
         {% endfor %}
         <p data-no-search-results hidden>No references found.</p>

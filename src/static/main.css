@@ -270,6 +270,7 @@ body {
     position: absolute;
     bottom: 1px;
     right: 1px;
+    z-index: 2;
     width: 80px;
     height: 80px;
     padding: 0;
@@ -532,12 +533,23 @@ body {
 }
 
 .reference-card {
+    --reference-note-width: clamp(240px, 42%, 360px);
     position: relative;
+    box-sizing: border-box;
+    min-height: 220px;
     padding: 16px;
     border: 1px solid var(--dark_teal);
     border-radius: 12px;
     background-color: var(--cream);
     color: var(--black);
+}
+
+.reference-main {
+    width: calc(100% - var(--reference-note-width) - 48px);
+}
+
+.reference-main h2 {
+    overflow-wrap: anywhere;
 }
 
 
@@ -611,16 +623,45 @@ body {
 }
 
 .ref-note {
-    display: inline-flex;
-    align-items: right;
-    justify-content: center;
-    padding: 4px 12px;
-    border: 1px solid var(--teal);
-    border-radius: 999px;
-    background-color: var(--teal);
+    position: absolute;
+    top: 24px;
+    right: 36px;
+    bottom: 24px;
+    z-index: 1;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: var(--reference-note-width);
+    padding: 6px;
     color: var(--dark_teal);
     font-size: 0.7rem;
     text-transform: uppercase;
+}
+
+.ref-note::before {
+    position: absolute;
+    inset: 0 -22px;
+    z-index: 0;
+    border: 0;
+    border-radius: 60% 40% 65% 35% / 60% 45% 55% 50%;
+    background-color: var(--teal);
+    content: "";
+}
+
+.ref-note > p,
+.ref-note > form {
+    position: relative;
+    z-index: 1;
+}
+
+.ref-note form {
+    flex: 1;
+    min-height: 0;
+}
+
+.ref-note .ref-flex-col {
+    height: 100%;
+    align-items: stretch;
 }
 
 .ref-note p {
@@ -628,6 +669,8 @@ body {
 }
 
 .ref-note textarea {
+    box-sizing: border-box;
+    flex: 1;
     width: 100%;
     min-height: 60px;
     padding: 6px 8px;
@@ -637,6 +680,24 @@ body {
     color: var(--black);
     font-family: inherit;
     font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+    .reference-card {
+        min-height: 0;
+    }
+
+    .reference-main {
+        width: 100%;
+    }
+
+    .ref-note {
+        position: relative;
+        inset: auto;
+        width: calc(100% - 24px);
+        min-height: 140px;
+        margin: 12px auto;
+    }
 }
 
 .ref-flex-row {
