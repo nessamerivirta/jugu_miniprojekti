@@ -39,6 +39,8 @@ User can export searched references
 
     Fill Text  id=reference-search  Brown
     Get Text  id=reference-count  ==  1 item
+    ${states}=  Get Element States  [data-reference-card] >> nth=1
+    Should Not Contain  ${states}  visible
 
     ${content}=  Download BibTeX
 

@@ -1,4 +1,5 @@
 import unittest
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -8,6 +9,15 @@ from repositories.reference_repository import (
     get_references, get_reference, create_reference,
     update_reference, delete_reference, get_update_mainview)
 
+class TestStickerDiscovery(unittest.TestCase):
+    def test_missing_sticker_directory_returns_empty_list(self):
+        with TemporaryDirectory() as temporary_directory:
+            original_static_folder = app_module.app.static_folder
+            app_module.app.static_folder = temporary_directory
+            try:
+                self.assertEqual(app_module.get_stickers(), [])
+            finally:
+                app_module.app.static_folder = original_static_folder
 
 class TestEditReference(unittest.TestCase):
     def setUp(self):
@@ -19,6 +29,7 @@ class TestEditReference(unittest.TestCase):
             author="Existing Author",
             title="Existing Title",
             publishing_year=2020,
+            sticker="stickers/banana.png",
             publisher="Existing Publisher",
         )
 
@@ -28,6 +39,9 @@ class TestEditReference(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'value="existing-key"', response.data)
+        self.assertIn(b'value="stickers/banana.png"', response.data)
+        sticker_input = response.data.split(b'value="stickers/banana.png"', 1)[1]
+        self.assertIn(b"checked", sticker_input.split(b">", 1)[0])
         self.assertIn(b'value="Existing Author"', response.data)
         self.assertIn(b'value="Existing Title"', response.data)
         self.assertIn(b'value="Existing Publisher"', response.data)
@@ -45,6 +59,7 @@ class TestEditReference(unittest.TestCase):
                     "author": "Updated Author",
                     "title": "Updated Title",
                     "publishing_year": "2024",
+                    "sticker": "stickers/coffee.png",
                     "publisher": "Updated Publisher",
                 },
             )
@@ -59,9 +74,65 @@ class TestEditReference(unittest.TestCase):
                 "author": "Updated Author",
                 "title": "Updated Title",
                 "publishing_year": 2024,
+                "sticker": "stickers/coffee.png",
             },
             "Updated Publisher",
         )
+
+    def test_edit_rejects_fields_that_exceed_the_length_limit(self):
+        with (
+            patch("app.get_reference", return_value=self.reference),
+            patch("app.update_reference") as mock_update_reference,
+        ):
+            response = self.client.post(
+                "/edit_reference/5",
+                data={
+                    "type": "book",
+                    "citation_key": "existing-key",
+                    "author": "Existing Author",
+                    "title": "T" * 251,
+                    "publishing_year": "2024",
+                    "publisher": "Existing Publisher",
+                },
+            )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(b"Title must be 250 characters or fewer.", response.data)
+        mock_update_reference.assert_not_called()
+
+    def test_create_rejects_fields_that_exceed_the_length_limit(self):
+        with patch("app.create_book") as mock_create_book:
+            response = self.client.post(
+                "/create_reference",
+                data={
+                    "type": "book",
+                    "citation_key": "test-key",
+                    "author": "Author",
+                    "title": "T" * 251,
+                    "publishing_year": "2024",
+                    "publisher": "Publisher",
+                },
+                follow_redirects=True,
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Title must be 250 characters or fewer.", response.data)
+        mock_create_book.assert_not_called()
+
+    def test_note_rejects_text_that_exceeds_the_length_limit(self):
+        with (
+            patch("app.save_reference_note") as mock_save_note,
+            patch("app.get_references", return_value=[]),
+        ):
+            response = self.client.post(
+                "/save_reference_note/5",
+                data={"txtnote": "N" * 501},
+                follow_redirects=True,
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Note must be 500 characters or fewer.", response.data)
+        mock_save_note.assert_not_called()
 
 class TestGetReferences(unittest.TestCase):
     def setUp(self):
@@ -72,6 +143,7 @@ class TestGetReferences(unittest.TestCase):
             title="Clean Code",
             author="Robert C. Martin",
             publishing_year=2008,
+            sticker=None,
             publisher="Prentice Hall",
         )
 
@@ -131,6 +203,7 @@ class TestCreateReference(unittest.TestCase):
             title="Clean Code",
             author="Robert C. Martin",
             publishing_year=2008,
+            sticker=None,
         )
 
     @patch("repositories.reference_repository.db")
@@ -150,6 +223,7 @@ class TestCreateReference(unittest.TestCase):
             "author": "Robert C. Martin",
             "title": "Clean Code",
             "publishing_year": 2008,
+            "sticker": None,
         })
 
     @patch("repositories.reference_repository.db")
@@ -236,6 +310,7 @@ class TestUpdateReference(unittest.TestCase):   # pylint: disable=too-many-publi
             "title": "Clean Code",
             "note": None,
             "publishing_year": 2008,
+            "sticker": None,
         })
 
     @patch("repositories.reference_repository.db")
@@ -494,6 +569,7 @@ class TestGetUpdateMainview(unittest.TestCase):
             "author": "%%",
             "title": "%%",
             "publishing_year": "",
+            "sticker": "",
         })
 
     @patch("repositories.reference_repository.db")

@@ -5,9 +5,9 @@ from config import db
 def create_reference(reference):
     sql = text("""
             INSERT INTO references_table
-            (type, citation_key, author, title, publishing_year)
+            (type, citation_key, author, title, publishing_year, sticker)
             VALUES
-            (:type, :citation_key, :author, :title, :publishing_year)
+            (:type, :citation_key, :author, :title, :publishing_year, :sticker)
         """)
 
     try:
@@ -16,7 +16,8 @@ def create_reference(reference):
                 "citation_key": reference.citation_key,
                 "author": reference.author,
                 "title": reference.title,
-                "publishing_year": reference.publishing_year
+                "publishing_year": reference.publishing_year,
+                "sticker": getattr(reference, "sticker", None),
             })
         db.session.commit()
     except IntegrityError:
@@ -28,7 +29,7 @@ def get_references():
         SELECT references_table.id, references_table.type,
                references_table.citation_key, references_table.title,
                references_table.author, references_table.publishing_year,
-               references_table.note,
+               references_table.sticker, references_table.note,
                books.publisher,
                articles.journal, articles.volume, articles.pages,
                inproceedings.booktitle
@@ -42,8 +43,11 @@ def get_references():
 
 def get_reference(reference_id):
     sql = text("""
-        SELECT references_table.id, type, citation_key, title, author,
-               publishing_year, note, books.publisher,
+        SELECT references_table.id, references_table.type,
+               references_table.citation_key, references_table.title,
+               references_table.author, references_table.publishing_year,
+               references_table.sticker, references_table.note,
+               books.publisher,
                articles.journal, articles.volume, articles.pages,
                inproceedings.booktitle
         FROM references_table
@@ -75,7 +79,8 @@ def update_reference(reference_id, reference, publisher=None):
             author = :author,
             title = :title,
             publishing_year = :publishing_year,
-            note = :note
+            sticker = :sticker,
+            note = COALESCE(:note, note)
         WHERE id = :reference_id
     """)
     try:
@@ -86,7 +91,8 @@ def update_reference(reference_id, reference, publisher=None):
             "author": reference["author"],
             "title": reference["title"],
             "publishing_year": reference["publishing_year"],
-            "note": reference.get("note", None) 
+            "sticker": reference.get("sticker"),
+            "note": reference.get("note")
         })
 
         if result.rowcount == 0:
@@ -144,24 +150,28 @@ def get_update_mainview(json_data):
     author_filter = json_data.get("author", {})
     title_filter = json_data.get("title", {})
     year_filter = json_data.get("publishing_year", {})
+    sticker_value = json_data.get("sticker") or ""
+    if isinstance(sticker_value, dict):
+        sticker_value = sticker_value.get("value") or ""
 
     sql = text("""
-        SELECT  r.id, r.type,
-                r.citation_key, r.title,
-                r.author, r.publishing_year,
-                r.note,
-                b.publisher,
-                a.journal, a.volume, a.pages,
-                i.booktitle
+        SELECT r.id, r.type,
+               r.citation_key, r.title,
+               r.author, r.publishing_year,
+               r.sticker, r.note,
+               b.publisher,
+               a.journal, a.volume, a.pages,
+               i.booktitle
         FROM references_table as r
         LEFT JOIN books as b ON b.reference_id = r.id
         LEFT JOIN articles as a ON a.reference_id = r.id
         LEFT JOIN inproceedings as i ON i.reference_id = r.id
         WHERE
             (:filter_type = 0 OR :type = '' OR r.type = :type) AND
-            (:filter_author = 0 OR :author = '' OR r.author LIKE :author) AND
-            (:filter_title = 0 OR :title = '' OR r.title LIKE :title) AND
-            (:filter_year = 0 OR :publishing_year = '' OR r.publishing_year = :publishing_year)
+            (:filter_author = 0 OR :author = '%%' OR r.author LIKE :author) AND
+            (:filter_title = 0 OR :title = '%%' OR r.title LIKE :title) AND
+            (:filter_year = 0 OR :publishing_year = '' OR r.publishing_year = :publishing_year) AND
+            (:sticker = '' OR r.sticker = :sticker)
         ORDER BY r.author, r.publishing_year
         """)
 
@@ -173,5 +183,6 @@ def get_update_mainview(json_data):
         "type": type_filter.get("value", "").strip(),
         "author": f"%{author_filter.get('value', '').strip()}%",
         "title": f"%{title_filter.get('value', '').strip()}%",
-        "publishing_year": year_filter.get("value", "").strip()
+        "publishing_year": year_filter.get("value", "").strip(),
+        "sticker": sticker_value.strip()
     }).fetchall()
