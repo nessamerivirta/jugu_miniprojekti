@@ -49,7 +49,8 @@ Add a new reference
 
   <div class="new-reference-row">
     <label for="publishing_year">Publishing year:</label>
-    <input type="number" id="publishing_year" name="publishing_year" min="0" max="9999" required>
+    <input type="text" id="publishing_year" name="publishing_year" inputmode="numeric"
+           pattern="[0-9]{1,4}" maxlength="4" title="Enter a year using up to 4 digits" required>
   </div>
 
   <div class="new-reference-row" id="group-publisher">

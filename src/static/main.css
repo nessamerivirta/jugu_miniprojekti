@@ -271,8 +271,8 @@ body {
     bottom: 1px;
     right: 1px;
     z-index: 2;
-    width: 80px;
-    height: 80px;
+    width: 96px;
+    height: 96px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -635,14 +635,15 @@ body {
 }
 
 .ref-note {
-    position: relative;
-    grid-column: 2;
-    grid-row: 1;
+    position: absolute;
+    top: 24px;
+    right: 28px;
     z-index: 1;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    width: 100%;
+    width: var(--reference-note-width);
+    height: 180px;
     min-width: 0;
     padding: 6px;
     color: var(--dark_teal);
@@ -652,7 +653,7 @@ body {
 
 .ref-note::before {
     position: absolute;
-    inset: 0 -22px;
+    inset: 0 -12px;
     z-index: 0;
     border: 0;
     border-radius: 60% 40% 65% 35% / 60% 45% 55% 50%;
@@ -708,10 +709,13 @@ body {
     }
 
     .ref-note {
+        position: relative;
+        top: auto;
+        right: auto;
         grid-column: 1;
         grid-row: 2;
+        height: 160px;
         width: calc(100% - 24px);
-        min-height: 140px;
         margin: 12px auto;
     }
 }

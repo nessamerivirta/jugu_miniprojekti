@@ -45,7 +45,9 @@ Edit Reference
 
   <div class="reference-edit-row">
     <label for="publishing_year">Publishing year:</label>
-    <input type="number" id="publishing_year" name="publishing_year" min="0" max="9999" value="{{ request.form.get('publishing_year', reference.publishing_year or '') }}">
+    <input type="text" id="publishing_year" name="publishing_year" inputmode="numeric"
+           pattern="[0-9]{1,4}" maxlength="4" title="Enter a year using up to 4 digits"
+           value="{{ request.form.get('publishing_year', reference.publishing_year or '') }}">
   </div>
 
   {% if reference.publisher is not none %}

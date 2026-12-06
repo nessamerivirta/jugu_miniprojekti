@@ -98,6 +98,10 @@ def reference_creation():
             flash(error)
         return redirect("/new_reference")
 
+    if not publishing_year or not publishing_year.isdigit():
+        flash("Publishing year must contain digits only.")
+        return redirect("/new_reference")
+
     if sticker and sticker not in get_stickers():
         flash("Choose a valid sticker.")
         return redirect("/new_reference")
