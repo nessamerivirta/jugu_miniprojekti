@@ -402,3 +402,24 @@ body {
     align-items: left;
     gap: 8px;
 }
+
+.bibtex-details {
+    margin-top: 15px;
+}
+
+.bibtex-code {
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bibtex-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bibtex-header p {
+    margin: 0;
+    font-weight: bold;
+}

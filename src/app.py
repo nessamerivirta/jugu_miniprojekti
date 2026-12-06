@@ -14,6 +14,10 @@ from repositories.reference_repository import (
 from repositories.article_repository import create_article, get_articles
 from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
 
+@app.template_filter("bibtex")
+def reference_to_bibtex(reference):
+    return references_to_bibtex([reference])
+
 @app.route("/")
 def index():
     return redirect("/view_references")
