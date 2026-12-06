@@ -72,6 +72,8 @@ def new_reference():
 
 def get_stickers():
     sticker_directory = Path(app.static_folder) / "stickers"
+    if not sticker_directory.is_dir():
+        return []
     return [
         f"stickers/{sticker.name}"
         for sticker in sorted(sticker_directory.iterdir())
