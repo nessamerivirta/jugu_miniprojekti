@@ -25,57 +25,57 @@ Edit Reference
 <form id="edit-reference-form" class="reference-edit-form" action="/edit_reference/{{ reference.id }}" method="POST">
   <div class="reference-edit-row">
     <label for="type">Type:</label>
-    <input type="text" id="type" name="type" value="{{ request.form.get('type', reference.type) }}" required>
+    <input type="text" id="type" name="type" maxlength="20" value="{{ request.form.get('type', reference.type) }}" required>
   </div>
 
   <div class="reference-edit-row">
     <label for="citation_key">Citation key:</label>
-    <input type="text" id="citation_key" name="citation_key" value="{{ request.form.get('citation_key', reference.citation_key) }}" required>
+    <input type="text" id="citation_key" name="citation_key" maxlength="100" value="{{ request.form.get('citation_key', reference.citation_key) }}" required>
   </div>
 
   <div class="reference-edit-row">
     <label for="author">Author:</label>
-    <input type="text" id="author" name="author" value="{{ request.form.get('author', reference.author or '') }}">
+    <input type="text" id="author" name="author" maxlength="200" value="{{ request.form.get('author', reference.author or '') }}">
   </div>
 
   <div class="reference-edit-row">
     <label for="title">Title:</label>
-    <input type="text" id="title" name="title" value="{{ request.form.get('title', reference.title) }}" required>
+    <input type="text" id="title" name="title" maxlength="250" value="{{ request.form.get('title', reference.title) }}" required>
   </div>
 
   <div class="reference-edit-row">
     <label for="publishing_year">Publishing year:</label>
-    <input type="number" id="publishing_year" name="publishing_year" value="{{ request.form.get('publishing_year', reference.publishing_year or '') }}">
+    <input type="number" id="publishing_year" name="publishing_year" min="0" max="9999" value="{{ request.form.get('publishing_year', reference.publishing_year or '') }}">
   </div>
 
   {% if reference.publisher is not none %}
     <div class="reference-edit-row">
     <label for="publisher">Publisher:</label>
-    <input type="text" id="publisher" name="publisher" value="{{ request.form.get('publisher', reference.publisher) }}" required>
+    <input type="text" id="publisher" name="publisher" maxlength="200" value="{{ request.form.get('publisher', reference.publisher) }}" required>
     </div>
   {% endif %}
 
   {% if reference.type == "article" %}
     <div class="reference-edit-row">
     <label for="journal">Journal:</label>
-    <input type="text" id="journal" name="journal" value="{{ request.form.get('journal', reference.journal or '') }}" required>
+    <input type="text" id="journal" name="journal" maxlength="200" value="{{ request.form.get('journal', reference.journal or '') }}" required>
     </div>
 
     <div class="reference-edit-row">
     <label for="volume">Volume:</label>
-    <input type="text" id="volume" name="volume" value="{{ request.form.get('volume', reference.volume or '') }}" required>
+    <input type="text" id="volume" name="volume" maxlength="50" value="{{ request.form.get('volume', reference.volume or '') }}" required>
     </div>
 
     <div class="reference-edit-row">
     <label for="pages">Pages:</label>
-    <input type="text" id="pages" name="pages" value="{{ request.form.get('pages', reference.pages or '') }}" required>
+    <input type="text" id="pages" name="pages" maxlength="50" value="{{ request.form.get('pages', reference.pages or '') }}" required>
     </div>
   {% endif %}
 
   {% if reference.type == "inproceeding" %}
     <div class="reference-edit-row">
     <label for="booktitle">Book title:</label>
-    <input type="text" id="booktitle" name="booktitle" value="{{ request.form.get('booktitle', reference.booktitle or '') }}" required>
+    <input type="text" id="booktitle" name="booktitle" maxlength="250" value="{{ request.form.get('booktitle', reference.booktitle or '') }}" required>
     </div>
   {% endif %}
 

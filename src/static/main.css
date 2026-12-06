@@ -535,6 +535,10 @@ body {
 .reference-card {
     --reference-note-width: clamp(240px, 42%, 360px);
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--reference-note-width));
+    column-gap: 48px;
+    align-items: stretch;
     box-sizing: border-box;
     min-height: 220px;
     padding: 16px;
@@ -545,10 +549,18 @@ body {
 }
 
 .reference-main {
-    width: calc(100% - var(--reference-note-width) - 48px);
+    box-sizing: border-box;
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    overflow-wrap: anywhere;
 }
 
 .reference-main h2 {
+    min-width: 0;
+    max-width: 100%;
     overflow-wrap: anywhere;
 }
 
@@ -623,15 +635,15 @@ body {
 }
 
 .ref-note {
-    position: absolute;
-    top: 24px;
-    right: 36px;
-    bottom: 24px;
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
     z-index: 1;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    width: var(--reference-note-width);
+    width: 100%;
+    min-width: 0;
     padding: 6px;
     color: var(--dark_teal);
     font-size: 0.7rem;
@@ -684,16 +696,20 @@ body {
 
 @media (max-width: 700px) {
     .reference-card {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 12px;
         min-height: 0;
     }
 
     .reference-main {
+        grid-column: 1;
+        grid-row: 1;
         width: 100%;
     }
 
     .ref-note {
-        position: relative;
-        inset: auto;
+        grid-column: 1;
+        grid-row: 2;
         width: calc(100% - 24px);
         min-height: 140px;
         margin: 12px auto;

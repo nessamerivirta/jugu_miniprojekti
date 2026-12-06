@@ -45,6 +45,16 @@ References
 {% endblock  %}
 
 {% block body %}
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul class="reference-messages" role="alert">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
   <div class="references-header">
     <span id="reference-count">{{ references|length }} {{ "item" if references|length == 1 else "items" }}</span>
     <div class="reference-header-actions">
@@ -125,7 +135,7 @@ References
           <p>Note:</p>
           <form action="/save_reference_note/{{ reference.id }}" method="POST">
             <div class="ref-flex-col">
-              <textarea name="txtnote" id="txtnote">{{ reference.note }}</textarea>
+              <textarea name="txtnote" id="txtnote" maxlength="500">{{ reference.note }}</textarea>
               <button id="btnnote" name="btnnote" type="submit" class="reference-white-button-small">Save notes</button>
             </div>
           </form>

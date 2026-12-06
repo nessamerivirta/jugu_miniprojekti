@@ -34,47 +34,47 @@ Add a new reference
 
   <div class="new-reference-row">
     <label for="citation_key">Citation key:</label>
-    <input type="text" id="citation_key" name="citation_key" required>
+    <input type="text" id="citation_key" name="citation_key" maxlength="100" required>
   </div>
 
   <div class="new-reference-row">
     <label for="author">Author:</label>
-    <input type="text" id="author" name="author" required>
+    <input type="text" id="author" name="author" maxlength="200" required>
   </div>
 
   <div class="new-reference-row">
     <label for="title">Title:</label>
-    <input type="text" id="title" name="title" required>
+    <input type="text" id="title" name="title" maxlength="250" required>
   </div>
 
   <div class="new-reference-row">
     <label for="publishing_year">Publishing year:</label>
-    <input type="number" id="publishing_year" name="publishing_year" required>
+    <input type="number" id="publishing_year" name="publishing_year" min="0" max="9999" required>
   </div>
 
   <div class="new-reference-row" id="group-publisher">
     <label for="publisher">Publisher:</label>
-    <input type="text" id="publisher" name="publisher">
+    <input type="text" id="publisher" name="publisher" maxlength="200">
   </div>
 
   <div class="new-reference-row" id="group-journal">
     <label for="journal">Journal:</label>
-    <input type="text" id="journal" name="journal">
+    <input type="text" id="journal" name="journal" maxlength="200">
   </div>
 
   <div class="new-reference-row" id="group-volume">
     <label for="volume">Volume:</label>
-    <input type="text" id="volume" name="volume">
+    <input type="text" id="volume" name="volume" maxlength="50">
   </div>
 
   <div class="new-reference-row" id="group-pages">
     <label for="pages">Pages:</label>
-    <input type="text" id="pages" name="pages">
+    <input type="text" id="pages" name="pages" maxlength="50">
   </div>
 
   <div class="new-reference-row" id="group-booktitle">
     <label for="booktitle">Book title:</label>
-    <input type="text" id="booktitle" name="booktitle">
+    <input type="text" id="booktitle" name="booktitle" maxlength="250">
   </div>
 
   <div class="new-reference-sticker-control">

@@ -17,6 +17,29 @@ from repositories.reference_repository import (
 from repositories.article_repository import create_article, get_articles
 from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
 
+REFERENCE_FIELD_LIMITS = {
+    "type": ("Type", 20),
+    "citation_key": ("Citation key", 100),
+    "author": ("Author", 200),
+    "title": ("Title", 250),
+    "publishing_year": ("Publishing year", 4),
+    "publisher": ("Publisher", 200),
+    "journal": ("Journal", 200),
+    "volume": ("Volume", 50),
+    "pages": ("Pages", 50),
+    "booktitle": ("Book title", 250),
+    "txtnote": ("Note", 500),
+}
+
+
+def reference_length_errors(values):
+    return [
+        f"{label} must be {limit} characters or fewer."
+        for field, (label, limit) in REFERENCE_FIELD_LIMITS.items()
+        if values.get(field) is not None and len(values[field]) > limit
+    ]
+
+
 @app.route("/")
 def index():
     return redirect("/view_references")
@@ -68,6 +91,12 @@ def reference_creation():
     pages = request.form.get("pages")
     booktitle = request.form.get("booktitle")
     sticker = request.form.get("sticker")
+
+    length_errors = reference_length_errors(request.form)
+    if length_errors:
+        for error in length_errors:
+            flash(error)
+        return redirect("/new_reference")
 
     if sticker and sticker not in get_stickers():
         flash("Choose a valid sticker.")
@@ -149,6 +178,11 @@ def reference_creation():
 @app.route("/save_reference_note/<int:reference_id>", methods=["POST"])
 def save_note(reference_id):
     note = request.form.get("txtnote", "").strip()
+    length_errors = reference_length_errors({"txtnote": note})
+    if length_errors:
+        for error in length_errors:
+            flash(error)
+        return redirect("/view_references")
     save_reference_note(reference_id, note)
     return redirect("/view_references")
 
@@ -165,6 +199,14 @@ def edit_reference(reference_id):
             "author": request.form.get("author", "").strip() or None,
             "title": request.form.get("title", "").strip(),
         }
+        length_errors = reference_length_errors(request.form)
+        if length_errors:
+            for error in length_errors:
+                flash(error)
+            return render_template(
+                "edit_reference.html", reference=reference, stickers=stickers
+            ), 400
+
         sticker = request.form.get("sticker") or None
         if sticker and sticker not in stickers:
             flash("Choose a valid sticker.")

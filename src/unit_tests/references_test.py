@@ -69,6 +69,61 @@ class TestEditReference(unittest.TestCase):
             "Updated Publisher",
         )
 
+    def test_edit_rejects_fields_that_exceed_the_length_limit(self):
+        with (
+            patch("app.get_reference", return_value=self.reference),
+            patch("app.update_reference") as mock_update_reference,
+        ):
+            response = self.client.post(
+                "/edit_reference/5",
+                data={
+                    "type": "book",
+                    "citation_key": "existing-key",
+                    "author": "Existing Author",
+                    "title": "T" * 251,
+                    "publishing_year": "2024",
+                    "publisher": "Existing Publisher",
+                },
+            )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(b"Title must be 250 characters or fewer.", response.data)
+        mock_update_reference.assert_not_called()
+
+    def test_create_rejects_fields_that_exceed_the_length_limit(self):
+        with patch("app.create_book") as mock_create_book:
+            response = self.client.post(
+                "/create_reference",
+                data={
+                    "type": "book",
+                    "citation_key": "test-key",
+                    "author": "Author",
+                    "title": "T" * 251,
+                    "publishing_year": "2024",
+                    "publisher": "Publisher",
+                },
+                follow_redirects=True,
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Title must be 250 characters or fewer.", response.data)
+        mock_create_book.assert_not_called()
+
+    def test_note_rejects_text_that_exceeds_the_length_limit(self):
+        with (
+            patch("app.save_reference_note") as mock_save_note,
+            patch("app.get_references", return_value=[]),
+        ):
+            response = self.client.post(
+                "/save_reference_note/5",
+                data={"txtnote": "N" * 501},
+                follow_redirects=True,
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Note must be 500 characters or fewer.", response.data)
+        mock_save_note.assert_not_called()
+
 class TestGetReferences(unittest.TestCase):
     def setUp(self):
         self.reference = SimpleNamespace(
