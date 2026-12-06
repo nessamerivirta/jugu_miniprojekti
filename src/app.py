@@ -1,22 +1,21 @@
 from flask import redirect, render_template, request, jsonify, flash, Response
-from db_helper import migrate_sticker_column, reset_db
-from repositories.todo_repository import set_done
-from config import app, db, test_env
-from repositories.book_repository import create_book, get_books
-from repositories.reference_repository import (
-    create_reference, get_references, get_reference, update_reference, delete_reference, get_update_mainview
-)
 from sqlalchemy.exc import IntegrityError
-from repositories.article_repository import create_article, get_articles
-from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
+from db_helper import migrate_reference_columns, reset_db
+from config import app, db, test_env
 from entities.book import Book
 from entities.article import Article
-from bibtex_export import references_to_bibtex
 from entities.inproceeding import Inproceeding
 from pathlib import Path
-
 with app.app_context():
-    migrate_sticker_column(db.engine)
+    migrate_reference_columns(db.engine)
+from bibtex_export import references_to_bibtex
+from repositories.book_repository import create_book, get_books
+from repositories.reference_repository import (
+    get_references, get_reference,
+    update_reference, delete_reference, get_update_mainview, save_reference_note
+)
+from repositories.article_repository import create_article, get_articles
+from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
 
 @app.route("/")
 def index():
@@ -89,10 +88,11 @@ def reference_creation():
             citation_key,
             author,
             title,
+            "",
             publishing_year,
             publisher
         )
-        # TODO: validate_book(content)
+
         create_reference_for_type = create_book
 
     elif reference_type == "article":
@@ -100,17 +100,18 @@ def reference_creation():
             print("Validation failed!")
             flash("Fill in all the fields")
             return redirect("/new_reference")
-        
+
         reference = Article(
             citation_key,
             author,
             title,
+            "",
             journal,
             publishing_year,
             volume,
             pages
         )
-        # TODO: validate_article(content)
+
         create_reference_for_type = create_article
 
     elif reference_type == "inproceedings":
@@ -118,16 +119,21 @@ def reference_creation():
             print("Validation failed!")
             flash("Fill in all the fields")
             return redirect("/new_reference")
-        
+
         reference = Inproceeding(
             citation_key,
             author,
             title,
+            "",
             publishing_year,
             booktitle
         )
-        # TODO: validate_inproceeding(content)
+
         create_reference_for_type = create_inproceeding
+
+    else:
+        flash("Unknown reference type")
+        return redirect("/new_reference")
 
     try:
         reference.sticker = sticker
@@ -135,10 +141,16 @@ def reference_creation():
         return redirect("/view_references")
     except IntegrityError:
         flash("A reference with that citation key already exists.")
-        return redirect("/new_reference")
-    except Exception as error:
+    except Exception as error:  # pylint: disable=broad-exception-caught
         flash(str(error))
-        return redirect("/new_reference")
+
+    return redirect("/new_reference")
+
+@app.route("/save_reference_note/<int:reference_id>", methods=["POST"])
+def save_note(reference_id):
+    note = request.form.get("txtnote", "").strip()
+    save_reference_note(reference_id, note)
+    return redirect("/view_references")
 
 @app.route("/edit_reference/<int:reference_id>", methods=["GET", "POST"])
 def edit_reference(reference_id):
@@ -187,7 +199,10 @@ def edit_reference(reference_id):
                 ), 400
             updated_reference["booktitle"] = booktitle
 
-        if not updated_reference["type"] or not updated_reference["citation_key"] or not updated_reference["title"]:
+        if (not updated_reference["type"]
+            or not updated_reference["citation_key"]
+            or not updated_reference["title"]
+        ):
             flash("Type, citation key, and title are required.")
             return render_template(
                 "edit_reference.html", reference=reference, stickers=stickers
@@ -257,7 +272,7 @@ def update_mainview():
     json_data = request.get_json()
     print("Received JSON data:", json_data)  # Debugging line
     # Implementation for updating the main view
-    # return jsonify({ "message": "Main view updated successfully" }) 
+    # return jsonify({ "message": "Main view updated successfully" })
     all_references = get_update_mainview(json_data)
     return render_template("references.html", references=all_references)
 

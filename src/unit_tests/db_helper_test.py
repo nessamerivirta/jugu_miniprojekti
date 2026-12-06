@@ -2,11 +2,11 @@ import unittest
 
 from sqlalchemy import create_engine, text
 
-from db_helper import migrate_sticker_column
+from db_helper import migrate_reference_columns
 
 
-class TestMigrateStickerColumn(unittest.TestCase):
-    def test_adds_sticker_column_and_preserves_existing_references(self):
+class TestMigrateReferenceColumns(unittest.TestCase):
+    def test_adds_reference_columns_and_preserves_existing_references(self):
         engine = create_engine("sqlite:///:memory:")
         try:
             with engine.begin() as connection:
@@ -20,8 +20,8 @@ class TestMigrateStickerColumn(unittest.TestCase):
                     text("INSERT INTO references_table (title) VALUES ('Existing reference')")
                 )
 
-            migrate_sticker_column(engine)
-            migrate_sticker_column(engine)
+            migrate_reference_columns(engine)
+            migrate_reference_columns(engine)
 
             with engine.connect() as connection:
                 columns = connection.execute(
@@ -31,7 +31,9 @@ class TestMigrateStickerColumn(unittest.TestCase):
                     text("SELECT title, sticker FROM references_table")
                 ).one()
 
-            self.assertIn("sticker", {column.name for column in columns})
+            column_names = {column.name for column in columns}
+            self.assertIn("sticker", column_names)
+            self.assertIn("note", column_names)
             self.assertEqual(reference.title, "Existing reference")
             self.assertIsNone(reference.sticker)
         finally:

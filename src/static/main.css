@@ -363,6 +363,16 @@ body {
     }
 }
 
+.filter-option-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-option-heading input[type="checkbox"] {
+    margin: 0;
+}
+
 .reference-search {
     box-sizing: border-box;
     flex: 1;
@@ -598,4 +608,47 @@ body {
 
 .cit-key {
     font-size: small;
+}
+
+.ref-note {
+    display: inline-flex;
+    align-items: right;
+    justify-content: center;
+    padding: 4px 12px;
+    border: 1px solid var(--teal);
+    border-radius: 999px;
+    background-color: var(--teal);
+    color: var(--dark_teal);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.ref-note p {
+    margin: 0;
+}
+
+.ref-note textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: 6px 8px;
+    border: 1px solid var(--dark_teal);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--black);
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.ref-flex-row {
+    flex-direction: row;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ref-flex-col {
+    flex-direction: column;
+    display: flex;
+    align-items: left;
+    gap: 8px;
 }

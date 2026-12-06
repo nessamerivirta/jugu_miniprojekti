@@ -2,9 +2,11 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-import app as app_module
-from repositories.reference_repository import get_references, get_reference, create_reference, update_reference, delete_reference, get_update_mainview
 from sqlalchemy.exc import IntegrityError
+import app as app_module
+from repositories.reference_repository import (
+    get_references, get_reference, create_reference,
+    update_reference, delete_reference, get_update_mainview)
 
 
 class TestEditReference(unittest.TestCase):
@@ -37,7 +39,7 @@ class TestEditReference(unittest.TestCase):
     def test_submitting_edit_updates_reference(self):
         with (
             patch("app.get_reference", return_value=self.reference),
-            patch("app.update_reference", return_value=True) as update_reference,
+            patch("app.update_reference", return_value=True) as mock_update_reference,
         ):
             response = self.client.post(
                 "/edit_reference/5",
@@ -54,7 +56,7 @@ class TestEditReference(unittest.TestCase):
 
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.headers["Location"], "/view_references")
-        update_reference.assert_called_once_with(
+        mock_update_reference.assert_called_once_with(
             5,
             {
                 "type": "book",
@@ -189,10 +191,10 @@ class TestCreateReference(unittest.TestCase):
         mock_db.session.commit.assert_not_called()
 
     @patch("repositories.reference_repository.db")
-    def test_returns_none(self, mock_db):
+    def test_returns_none(self, mock_db): # pylint: disable=unused-argument
         self.assertIsNone(create_reference(self.reference))
 
-class TestUpdateReference(unittest.TestCase):
+class TestUpdateReference(unittest.TestCase):   # pylint: disable=too-many-public-methods
     def setUp(self):
         self.reference = {
             "type": "book",
@@ -241,6 +243,7 @@ class TestUpdateReference(unittest.TestCase):
             "citation_key": "martin2008",
             "author": "Robert C. Martin",
             "title": "Clean Code",
+            "note": None,
             "publishing_year": 2008,
             "sticker": None,
         })
@@ -493,16 +496,23 @@ class TestGetUpdateMainview(unittest.TestCase):
         get_update_mainview({})
 
         self.assertEqual(self.get_parameters(mock_db), {
+            "filter_type": False,
+            "filter_author": False,
+            "filter_title": False,
+            "filter_year": False,
             "type": "",
-            "author": "",
-            "title": "",
+            "author": "%%",
+            "title": "%%",
             "publishing_year": "",
             "sticker": "",
         })
 
     @patch("repositories.reference_repository.db")
     def test_text_filters_are_wrapped_in_wildcards(self, mock_db):
-        get_update_mainview({"author": "Martin", "title": "Clean"})
+        get_update_mainview(
+            {"author": {'enabled': False, 'value': 'Martin'},
+            "title": {'enabled': False, 'value': "Clean"}}
+        )
 
         parameters = self.get_parameters(mock_db)
         self.assertEqual(parameters["author"], "%Martin%")
@@ -510,7 +520,10 @@ class TestGetUpdateMainview(unittest.TestCase):
 
     @patch("repositories.reference_repository.db")
     def test_type_and_year_are_not_wrapped_in_wildcards(self, mock_db):
-        get_update_mainview({"type": "book", "publishing_year": "2008"})
+        get_update_mainview(
+            {"type": {'enabled': False, 'value': 'book'},
+            "publishing_year": {'enabled': False, 'value': "2008"}}
+        )
 
         parameters = self.get_parameters(mock_db)
         self.assertEqual(parameters["type"], "book")
@@ -518,7 +531,10 @@ class TestGetUpdateMainview(unittest.TestCase):
 
     @patch("repositories.reference_repository.db")
     def test_whitespace_is_stripped(self, mock_db):
-        get_update_mainview({"author": "  Martin  ", "type": " book "})
+        get_update_mainview(
+            {"author": {'enabled': False, 'value': "  Martin  "},
+            "type": {'enabled': False, 'value': " book "}}
+        )
 
         parameters = self.get_parameters(mock_db)
         self.assertEqual(parameters["author"], "%Martin%")

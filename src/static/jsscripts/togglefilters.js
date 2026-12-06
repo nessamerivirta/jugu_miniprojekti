@@ -6,6 +6,12 @@ const toggleBtn = document.getElementById("btntoggle");
 const updateBtn = document.getElementById("btnupdate");
 
 const file = document.getElementById("txtfilename").value.trim();
+const filterControls = [
+    { checkbox: "#cbtype", input: "#seltype" },
+    { checkbox: "#cbauthor", input: "#txtauthor" },
+    { checkbox: "#cbpub_year", input: "#txtpub_year" },
+    { checkbox: "#cbtitle", input: "#txttitle" }
+];
 
 fetch(`/static/${encodeURIComponent(file)}`)
   .then(response => {
@@ -14,6 +20,14 @@ fetch(`/static/${encodeURIComponent(file)}`)
   })
   .then(html => {
     divFilter.innerHTML = html;
+    filterControls.forEach(({ checkbox, input }) => {
+        const checkboxElement = divFilter.querySelector(checkbox);
+        const inputElement = divFilter.querySelector(input);
+        inputElement.disabled = !checkboxElement.checked;
+        checkboxElement.addEventListener("change", () => {
+            inputElement.disabled = !checkboxElement.checked;
+        });
+    });
   })
   .catch(error => {
     txtError.value = error.message;
@@ -31,11 +45,15 @@ updateBtn.addEventListener('click', async (event) => {
         return;
     }
 
+    const readFilter = (checkbox, input) => ({
+        enabled: divFilter.querySelector(checkbox).checked,
+        value: divFilter.querySelector(input).value.trim()
+    });
     const filters = {
-        type: divFilter.querySelector("#seltype").value.trim(),
-        author: divFilter.querySelector("#txtauthor").value.trim(),
-        publishing_year: divFilter.querySelector("#txtpub_year").value.trim(),
-        title: divFilter.querySelector("#txttitle").value.trim()
+        type: readFilter("#cbtype", "#seltype"),
+        author: readFilter("#cbauthor", "#txtauthor"),
+        publishing_year: readFilter("#cbpub_year", "#txtpub_year"),
+        title: readFilter("#cbtitle", "#txttitle")
     };
 
     try

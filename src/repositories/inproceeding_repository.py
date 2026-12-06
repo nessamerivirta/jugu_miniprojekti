@@ -1,5 +1,5 @@
-from config import db
 from sqlalchemy import text
+from config import db
 from repositories.reference_repository import create_reference
 
 def create_inproceeding(inproceeding):

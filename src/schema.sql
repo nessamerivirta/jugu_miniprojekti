@@ -7,7 +7,8 @@ CREATE TABLE references_table (
   title TEXT NOT NULL,
   author TEXT,
   publishing_year INTEGER,
-  sticker TEXT
+  sticker TEXT,
+  note TEXT
 );
 
 CREATE TABLE books (

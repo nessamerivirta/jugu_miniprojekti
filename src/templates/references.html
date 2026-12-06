@@ -64,10 +64,10 @@ References
         {% for reference in references %}
 
         <article
-        class="reference-card"
-        data-reference-card
-        data-reference-id="{{ reference.id }}"
-        data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
+          class="reference-card"
+          data-reference-card
+          data-reference-id="{{ reference.id }}"
+          data-search="{{ reference.type }} {{ reference.title }} {{ reference.author }} {{ reference.citation_key }} {{ reference.publishing_year }} {{ reference.note }} {{ reference.publisher or '' }} {{ reference.journal or '' }} {{ reference.volume or '' }} {{ reference.pages or '' }} {{ reference.booktitle or '' }}"
         >
         <div class="ref-type">
           {{ reference.type}}
@@ -86,9 +86,28 @@ References
         {% endif %}
 
           <h2>{{ reference.title }}</h2>
-          <p>AUTHOR: {{ reference.author }}</p>
-          <div class="cit-key">
-          {{ reference.citation_key }}
+
+          <div class="ref-flex-row">
+            <div class="ref-flex-col">
+              <p>AUTHOR: {{ reference.author }}</p>
+              <div class="cit-key">
+              {{ reference.citation_key }}
+              </div>
+            </div>
+
+            <div class="ref-note">
+              <div class="ref-flex-col">
+                <p>Note:</p>
+
+                <form action="/save_reference_note/{{ reference.id }}" method="POST">
+                  <div class="ref-flex-col">
+                    <textarea name="txtnote" id="txtnote">{{ reference.note }}</textarea>
+                    <button id="btnnote" name="btnnote" type="submit" class="reference-white-button-small">Save notes</button>
+                  </div>
+                </form>
+
+              </div>
+            </div>
           </div>
 
           <details class="reference-details">
