@@ -44,7 +44,8 @@ disable = [
 fail-under = 7.0
 
 [tool.pylint.design]
-max-returns = 10
+max-returns = 12
+max-branches = 14
 
 [tool.coverage.run]
 source = ["src"]

@@ -1,6 +1,23 @@
 import os
-from sqlalchemy import text
-from config import db, app
+from sqlalchemy import inspect, text
+from config import app, db
+
+
+def migrate_reference_columns(engine):
+    inspector = inspect(engine)
+    if not inspector.has_table("references_table"):
+        return
+
+    columns = {column["name"] for column in inspector.get_columns("references_table")}
+    missing_columns = {"sticker", "note"} - columns
+    if not missing_columns:
+        return
+
+    with engine.begin() as connection:
+        for column in sorted(missing_columns):
+            connection.execute(
+                text(f"ALTER TABLE references_table ADD COLUMN {column} TEXT")
+            )
 
 def reset_db():
     print("Clearing database tables")
