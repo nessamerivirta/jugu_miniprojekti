@@ -1,3 +1,4 @@
+from pathlib import Path
 from flask import redirect, render_template, request, jsonify, flash, Response
 from sqlalchemy.exc import IntegrityError
 from db_helper import migrate_reference_columns, reset_db
@@ -5,7 +6,6 @@ from config import app, db, test_env
 from entities.book import Book
 from entities.article import Article
 from entities.inproceeding import Inproceeding
-from pathlib import Path
 with app.app_context():
     migrate_reference_columns(db.engine)
 from bibtex_export import references_to_bibtex
@@ -77,7 +77,9 @@ def get_stickers():
     return [
         f"stickers/{sticker.name}"
         for sticker in sorted(sticker_directory.iterdir())
-        if sticker.is_file() and sticker.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+        if sticker.is_file() and sticker.suffix.lower() in {
+            ".png", ".jpg", ".jpeg", ".gif", ".webp"
+        }
     ]
 
 @app.route("/create_reference", methods=["POST"])
@@ -288,7 +290,7 @@ def edit_reference(reference_id):
     return render_template(
         "edit_reference.html", reference=reference, stickers=stickers
     )
-    
+
 @app.route("/delete_reference/<int:reference_id>", methods=["POST"])
 def delete_reference_route(reference_id):
     delete_reference(reference_id)
