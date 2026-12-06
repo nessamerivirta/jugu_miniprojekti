@@ -1,4 +1,5 @@
 import unittest
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -8,6 +9,15 @@ from repositories.reference_repository import (
     get_references, get_reference, create_reference,
     update_reference, delete_reference, get_update_mainview)
 
+class TestStickerDiscovery(unittest.TestCase):
+    def test_missing_sticker_directory_returns_empty_list(self):
+        with TemporaryDirectory() as temporary_directory:
+            original_static_folder = app_module.app.static_folder
+            app_module.app.static_folder = temporary_directory
+            try:
+                self.assertEqual(app_module.get_stickers(), [])
+            finally:
+                app_module.app.static_folder = original_static_folder
 
 class TestEditReference(unittest.TestCase):
     def setUp(self):
