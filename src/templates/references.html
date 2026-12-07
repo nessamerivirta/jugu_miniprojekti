@@ -118,6 +118,19 @@ References
               {% elif reference.type == "inproceeding" %}
                 <p>Book title: {{ reference.booktitle }}</p>
               {% endif %}
+              <br>
+              <div class="bibtex-details">
+                <div class="bibtex-header">
+                  <p>BibTeX</p>
+                  <button type="button"
+                          class="reference-white-button-small copy-bibtex"
+                          title="Copy BibTeX"
+                          aria-label="Copy BibTeX">
+                    ⧉
+                  </button>
+                </div>
+                <pre class="bibtex-code">{{ reference | bibtex }}</pre>
+              </div>
             </div>
           </details>
 
@@ -174,6 +187,17 @@ References
     searchInput.addEventListener("input", updateReferenceCount);
     document.addEventListener("referencesupdated", updateReferenceCount);
     updateReferenceCount();
+
+    document.addEventListener("click", async (event) => {
+      const button = event.target.closest(".copy-bibtex");
+      if (!button) return;
+
+      const bibtex = button.closest(".bibtex-details")
+        .querySelector(".bibtex-code").textContent;
+
+      await navigator.clipboard.writeText(bibtex);
+      button.textContent = "Copied!";
+    });
 
     document.querySelectorAll(".reference-sticker-button").forEach((button) => {
       button.addEventListener("pointerdown", (event) => {

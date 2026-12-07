@@ -17,6 +17,11 @@ from repositories.reference_repository import (
 from repositories.article_repository import create_article, get_articles
 from repositories.inproceeding_repository import create_inproceeding, get_inproceedings
 
+@app.template_filter("bibtex")
+def reference_to_bibtex(reference):
+    return references_to_bibtex([reference])
+
+
 REFERENCE_FIELD_LIMITS = {
     "type": ("Type", 20),
     "citation_key": ("Citation key", 100),
@@ -38,7 +43,6 @@ def reference_length_errors(values):
         for field, (label, limit) in REFERENCE_FIELD_LIMITS.items()
         if values.get(field) is not None and len(values[field]) > limit
     ]
-
 
 @app.route("/")
 def index():
