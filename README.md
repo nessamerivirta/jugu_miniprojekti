@@ -11,5 +11,7 @@ Definition of Done
 
 Hyväksymiskriteerit täyttyvät.
 Kaikki testit menevät läpi.
-Testit kattavat kaikki koodin haarat (100 % haarakattavuus).
 Koodi on katselmoitu.
+
+Ryhmäraportti:
+https://helsinkifi-my.sharepoint.com/:w:/g/personal/nessmeri_ad_helsinki_fi/IQAPuh4YC_sFRp6wenKWbd4DAV3vfJBINMUbgB4MJ4mzmT4?e=bYNy6K
